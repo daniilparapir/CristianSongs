@@ -1,14 +1,14 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Песенник</title><style>
-:root{--bg:#121729;--card:#1c2340;--tx:#f3f1ea;--mut:#98a0bd;--ac:#edb65b}
+:root{--r:14px;--r2:26px;--ui:system-ui,sans-serif;--bg:#121729;--card:#1c2340;--tx:#f3f1ea;--mut:#98a0bd;--ac:#edb65b}
 [data-t=light]{--bg:#f7f8fc;--card:#fff;--tx:#171c30;--mut:#636b85;--ac:#a5650c}
 [data-t=sepia]{--bg:#efe3c8;--card:#f8efd9;--tx:#3b2c1b;--mut:#7d6a50;--ac:#974a1e}
 [data-t=black]{--bg:#000;--card:#111;--tx:#ddd;--mut:#777}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px system-ui,sans-serif;transition:background .3s,color .3s;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px var(--ui);transition:background .3s,color .3s;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 header{position:sticky;top:0;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;z-index:2}
 h1{font:600 28px Georgia,serif;margin:4px 0 10px}
-button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:0;border-radius:14px;padding:11px 14px}
-button{transition:transform .15s,background .2s}button:active{transform:scale(.95)}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:0;border-radius:var(--r);padding:11px 14px}
+button{transition:filter .15s,background .2s}button:active{filter:brightness(1.3)}
 .on{background:var(--ac)!important;color:var(--bg)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
 input[type=search],textarea,#et{width:100%}
 .song{display:flex;gap:14px;width:100%;text-align:left;background:none;padding:14px 16px;content-visibility:auto;contain-intrinsic-height:54px}
@@ -17,10 +17,17 @@ input[type=search],textarea,#et{width:100%}
 #text{padding:8px 18px;line-height:var(--lh);font-size:var(--fs);font-family:var(--ff);font-weight:var(--fw);text-align:var(--al)}
 .l{min-height:.7em}.head{color:var(--mut);font-size:.8em}
 .s{display:inline-block;vertical-align:bottom;white-space:pre-wrap;text-align:left}.s em{display:block;font:700 .75em system-ui;color:var(--ac);min-height:1.3em;padding-right:.4em}
-nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--card);border-radius:22px;padding:6px;box-shadow:0 6px 24px #0006;z-index:3}
+nav[hidden]{display:none}nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--card);border-radius:22px;padding:6px;box-shadow:0 6px 24px #0006;z-index:3}
 nav button{flex:1;padding:10px 2px;font-size:14px}
-#sheet{position:fixed;inset:auto 0 0;max-height:80%;overflow:auto;background:var(--card);border-radius:26px 26px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:4;box-shadow:0 -8px 30px #0008}
-#sheet.open{transform:none}#sheet button,#sheet select,#sheet input,#sheet textarea{background:var(--bg)}
+#sheet{position:fixed;inset:auto 0 0;height:82vh;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r2) var(--r2) 0 0;transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility .3s;z-index:4;box-shadow:0 -8px 40px #000a}
+#sheet.open{transform:none;visibility:visible}.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px}.top h2{margin:0;font-size:22px}
+#body{overflow:auto;padding:6px 16px calc(24px + env(safe-area-inset-bottom))}#sheet button,#sheet select,#sheet input,#sheet textarea{background:var(--bg)}
+.icon{width:44px;height:44px;padding:0;flex:none;font-size:22px}
+#m{display:flex;flex-direction:column;gap:10px}#m button{text-align:left;padding:16px;font-size:18px}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.keys button,.strings button{padding:14px 0}
+#sheet .keys .on{background:linear-gradient(135deg,#0aa0c8,#4cc45a)!important;color:#fff;box-shadow:inset 0 0 0 2px #fff6}
+.strings{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#go{width:100%;padding:18px;font-weight:700;margin-top:14px}
+input[type=color]{width:60px;height:44px;padding:4px}
 label{flex:1}input[type=range]{flex:2;accent-color:var(--ac)}
 .big{font:700 64px Georgia;text-align:center;color:var(--ac)}meter{width:100%;height:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -29,51 +36,69 @@ label{flex:1}input[type=range]{flex:2;accent-color:var(--ac)}
 const $=s=>document.querySelector(s),app=$('#app'),sheet=$('#sheet');
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},save=(k,v)=>localStorage[k]=JSON.stringify(v);
 const S=Object.assign({t:'dark',fs:22,lh:1.5,ff:'Georgia,serif',fw:400,al:'left',ch:true,lang:'ru'},load('set',{}));
-let fav=load('fav',[]),own=load('own',[]),keys=load('keys',{}),cur=null,list=[],onlyFav=false,q='',speed=25,scrolling=0,ac,stream,timer;
+let fav=load('fav',[]),own=load('own',[]),keys=load('keys',{}),orig=load('orig',{}),picked=load('picked',{}),cur=null,list=[],onlyFav=false,q='',speed=25,scrolling=0,ac,stream,timer;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const all=()=>[...SONGS.filter(s=>!own.some(o=>o.id==s.id)),...own].filter(s=>s.lang==S.lang).sort((a,b)=>a.n-b.n);
+const all=()=>[...SONGS.map(s=>own.find(o=>o.id==s.id)||s),...own.filter(o=>!SONGS.some(s=>s.id==o.id))].filter(s=>s.lang==S.lang);
 const CH=/^\(?[A-H][#b]?(m|maj|min|dim|aug|sus|add)?\d*(sus\d|add\d)?(\/[A-H][#b]?)?\)?$/;
 const lat=s=>s.replace(/[АВСЕНМ]/g,c=>'ABCEHM'['АВСЕНМ'.indexOf(c)]);
 const isCh=l=>{const w=lat(l).split(/[\s|–-]+/).filter(x=>x&&!/^(x?\d+x?|\d+р\.?)$/i.test(x));return w.length>0&&w.every(x=>CH.test(x))};
 const hasCh=s=>s.text.split('\n').some(isCh);
-const N=['C','C#','D','Eb','E','F','F#','G','Ab','A','B','H'];
-const tr=(c,n)=>n?lat(c).replace(/[A-H][#b]?/g,m=>{const i={C:0,D:2,E:4,F:5,G:7,A:9,B:11,H:11}[m[0]]+(m[1]=='#')-(m[1]=='b');return N[(i+n+120)%12]}):c;
-function css(){document.documentElement.dataset.t=S.t;for(const k of['fs','lh','ff','fw','al'])document.body.style.setProperty('--'+k,k=='fs'?S.fs+'px':S[k]);save('set',S)}
+const N=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','H'],SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','H'];
+const KEYS=['C','C#','Db','D','D#','Eb','E','F','F#','Gb','G','G#','Ab','A','A#','Bb','H'];
+const idx=(m,de)=>m=='B'&&de?10:({C:0,D:2,E:4,F:5,G:7,A:9,B:11,H:11}[m[0]]+(m[1]=='#')-(m[1]=='b')+12)%12;
+const tr=(c,n,names=N,de)=>n?lat(c).replace(/[A-H][#b]?/g,m=>names[(idx(m,de)+n+120)%12]):c;
+const chords=s=>s.text.split('\n').filter(isCh).flatMap(l=>lat(l).match(/[A-H][#b]?(m(?!aj))?[^\s|\/–-]*(\/[A-H][#b]?)?/g)||[]);
+const german=s=>chords(s).some(c=>c.includes('H'));
+function origin(s){const c=chords(s).pop()||'C',m=c.match(/^([A-H][#b]?)(m(?!aj))?/);return{i:orig[s.id]??idx(m[1],german(s)),minor:!!m[2]}}
+const curKey=()=>{const o=origin(cur),i=(o.i+(keys[cur.id]||0)+12)%12;return(picked[cur.id]&&idx(picked[cur.id])==i?picked[cur.id]:N[i])+(o.minor?'m':'')};
+const COL=['bg','card','tx','ac'];
+function css(){const d=document.documentElement;d.dataset.t=S.t;for(const k of COL)S.c?.[k]?d.style.setProperty('--'+k,S.c[k]):d.style.removeProperty('--'+k);
+d.style.setProperty('--ui',S.ui||'system-ui,sans-serif');d.style.setProperty('--r',(S.r??14)+'px');
+for(const k of['fs','lh','ff','fw','al'])document.body.style.setProperty('--'+k,k=='fs'?S.fs+'px':S[k]);save('set',S)}
+async function addFont(data){try{const f=new FontFace('my',`url(${data})`);await f.load();document.fonts.add(f);return true}catch{return false}}
 function btn(label,fn,on){const b=document.createElement('button');b.textContent=label;if(on)b.className='on';b.onclick=fn;return b}
 function bar(items){$('#nav').replaceChildren(...items.map(a=>btn(...a)))}
 function close(){sheet.classList.remove('open');stopAudio()}
-function open(html){stopAudio();sheet.innerHTML=html+'<div class="row"><button id="x">Закрыть</button></div>';sheet.classList.add('open');$('#x').onclick=close}
-
-function home(){cur=null;stopScroll();app.innerHTML=`<header><h1>${S.lang=='ru'?'Песенник':'Співаник'}</h1><input type="search" id="q" placeholder="Номер, название или слова" value="${esc(q)}"></header><div id="list"></div>`;
+function open(title,html){stopAudio();sheet.innerHTML=`<div class="top"><h2>${title}</h2><button class="icon" id="x" aria-label="Закрыть">✕</button></div><div id="body">${html}</div>`;sheet.classList.add('open');$('#x').onclick=close}
+function home(){cur=null;stopScroll();app.innerHTML=`<header><div class="row"><h1 style="flex:1">${S.lang=='ru'?'Песенник':'Співаник'}</h1><button class="icon ${onlyFav?'on':''}" id="of" aria-label="Избранное">★</button><button class="icon" id="mn" aria-label="Меню">☰</button></div><input type="search" id="q" placeholder="Номер, название или слова" value="${esc(q)}"></header><div id="list"></div>`;
 $('#q').oninput=e=>{q=e.target.value;fill()};fill();
-bar([['Все',()=>{onlyFav=false;home()},!onlyFav],['Избранное',()=>{onlyFav=true;home()},onlyFav],['Случайная',()=>{const a=all();a.length&&show(a[Math.random()*a.length|0])}],['Тюнер',tuner],['Меню',menu]])}
+$('#of').onclick=()=>{onlyFav=!onlyFav;home()};$('#mn').onclick=menu;$('#nav').hidden=true}
 function fill(){const t=q.toLowerCase().trim();list=all().filter(s=>(!onlyFav||fav.includes(s.id))&&(!t||String(s.n)==t||(s.title+' '+s.text.split('\n').filter(l=>!isCh(l)).join(' ')).toLowerCase().includes(t)));
 $('#list').replaceChildren(...list.map(s=>{const b=btn('',()=>show(s));b.className='song';b.innerHTML=`<b>${s.n}</b><span>${esc(s.title)}</span><i>${fav.includes(s.id)?'★':''}${hasCh(s)?' ♪':''}</i>`;return b}));
 if(!list.length)$('#list').innerHTML='<p style="padding:16px">Здесь пока пусто. Измените запрос или добавьте песню через меню.</p>'}
 
 function show(s,replace){if(!cur&&!replace)history.pushState(1,'');cur=s;stopScroll();close();render();scrollTo(0,0);wake()}
-function render(){const s=cur,ch=hasCh(s),k=keys[s.id]||0,L=s.text.split('\n');let h='';
+function render(){const s=cur,ch=hasCh(s),k=keys[s.id]||0,L=s.text.split('\n'),de=german(s),names=/b|^F$/.test(picked[s.id]||'')?N:SH;let h='';
 for(let i=0;i<L.length;i++){const l=L[i].trimEnd();
 if(isCh(l)){if(!S.ch)continue;const m=[...l.matchAll(/[^\s|]+/g)];let x=L[i+1]||'';if(isCh(x))x='';else i++;
 const seg=(c,t)=>`<span class="s"><em>${esc(c)}</em>${esc(t)||' '}</span>`;
-h+='<div class="l">'+(m[0].index?seg('',x.slice(0,m[0].index)):'')+m.map((c,j)=>seg(tr(c[0],k),x.slice(c.index,m[j+1]?.index))).join('')+'</div>'}
+h+='<div class="l">'+(m[0].index?seg('',x.slice(0,m[0].index)):'')+m.map((c,j)=>seg(tr(c[0],k,names,de),x.slice(c.index,m[j+1]?.index))).join('')+'</div>'}
 else h+=`<div class="l${/^\s*(\d+\s*)?(куплет|припев|приспів|бридж)/i.test(l)?' head':''}">${esc(l.trim())}</div>`}
-app.innerHTML=`<header><div class="row"><button id="b">Назад</button><span style="flex:1"></span><button id="f">${fav.includes(s.id)?'★':'☆'}</button><button id="p">‹</button><button id="nx">›</button></div><h1>${s.n}. ${esc(s.title)}</h1></header><div id="text">${h}</div>`;
-$('#b').onclick=()=>history.back();$('#f').onclick=()=>{fav=fav.includes(s.id)?fav.filter(i=>i!=s.id):[...fav,s.id];save('fav',fav);render()};$('#p').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
-bar([['Вид',look],...(ch?[['Аккорды',()=>{S.ch=!S.ch;css();render()},S.ch],['Тон '+(k>0?'+':'')+k,key]]:[]),[scrolling?'Стоп':'Прокрутка',scroll,!!scrolling],['Ещё',menu]])}
+app.innerHTML=`<header><div class="row"><button id="b">Назад</button><span style="flex:1"></span><button id="f">${fav.includes(s.id)?'★':'☆'}</button><button class="icon" id="p">‹</button><button class="icon" id="nx">›</button><button class="icon" id="mn">☰</button></div><h1>${s.n}. ${esc(s.title)}</h1></header><div id="text">${h}</div>`;
+$('#mn').onclick=menu;$('#nav').hidden=false;$('#b').onclick=()=>history.back();$('#f').onclick=()=>{fav=fav.includes(s.id)?fav.filter(i=>i!=s.id):[...fav,s.id];save('fav',fav);render()};$('#p').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+bar([['Вид',look],...(ch?[['Аккорды',()=>{S.ch=!S.ch;css();render()},S.ch],['Тон '+curKey(),key]]:[]),[scrolling?'Стоп':'Прокрутка',scroll,!!scrolling]])}
 function step(d){const a=list.some(s=>s.id==cur.id)?list:all(),n=a[a.findIndex(s=>s.id==cur.id)+d];n&&show(n,1)}
 
-function key(){open(`<h2>Тональность</h2><div class="big">${keys[cur.id]||0}</div><div class="row"><button data-k="-1">−½ тона</button><button data-k="0">Исходная</button><button data-k="1">+½ тона</button></div><p>С каподастром на ладу N понизьте тон на N.</p>`);
-sheet.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const d=+b.dataset.k;keys[cur.id]=d?((keys[cur.id]||0)+d)%12:0;save('keys',keys);render();key()})}
-function look(){const r=(id,n,a,b,c)=>`<div class="row"><label>${n}</label><input type="range" id="${id}" min="${a}" max="${b}" step="${c}" value="${S[id]}"></div>`,o=(id,a)=>`<select id="${id}">${a.map(([v,n])=>`<option value="${v}" ${S[id]==v?'selected':''}>${n}</option>`).join('')}</select>`;
-open('<h2>Вид текста</h2>'+r('fs','Размер',16,48,1)+r('lh','Интервал',1.2,2.2,.1)+'<div class="row">'+o('ff',[['Georgia,serif','С засечками'],['system-ui','Обычный'],['sans-serif-condensed,sans-serif','Узкий'],['monospace','Моно']])+o('fw',[[400,'Тонкий'],[700,'Жирный']])+o('al',[['left','Слева'],['center','По центру']])+o('t',[['dark','Ночь'],['light','Светлая'],['sepia','Сепия'],['black','Чёрная']])+'</div>');
-sheet.querySelectorAll('input,select').forEach(e=>e.oninput=()=>{S[e.id]=e.value;css()})}
-function menu(){open('<h2>Меню</h2><div class="row" id="m"></div>'+(cur?`<div class="row"><label>Скорость прокрутки</label><input type="range" id="sp" min="8" max="90" value="${speed}"></div>`:''));
+let fix=false;
+function key(){const o=origin(cur),now=fix?o.i:(o.i+(keys[cur.id]||0)+12)%12,sel=!fix&&picked[cur.id]&&idx(picked[cur.id])==now?picked[cur.id]:N[now];
+open('Тональность',`<p>${fix?'Выберите, в какой тональности записана песня':'Исходная: '+N[o.i]+(o.minor?'m':'')+' (по последнему аккорду)'}</p><div class="keys">${KEYS.map(k=>`<button data-k="${k}" class="${k==sel?'on':''}">${k}</button>`).join('')}</div><div class="row"><button id="res">Вернуть исходную</button><button id="fx" class="${fix?'on':''}">Исходная определена неверно</button></div>`);
+const done=()=>{save('keys',keys);save('orig',orig);save('picked',picked);render();key()};
+sheet.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(fix){orig[cur.id]=idx(k);fix=false;keys[cur.id]=0;delete picked[cur.id]}else{keys[cur.id]=(idx(k)-o.i+12)%12;picked[cur.id]=k}done()});
+$('#res').onclick=()=>{keys[cur.id]=0;delete picked[cur.id];fix=false;done()};$('#fx').onclick=()=>{fix=!fix;key()}}
+const FONTS=[['system-ui,sans-serif','Обычный'],['Georgia,serif','С засечками'],['sans-serif-condensed,sans-serif','Узкий'],['sans-serif-light,sans-serif','Лёгкий'],['sans-serif-medium,sans-serif','Плотный'],['casual,cursive','Мягкий'],['cursive','Рукописный'],['monospace','Моно'],['my,sans-serif','Свой файл']];
+function look(){const r=(id,n,a,b,c,v)=>`<div class="row"><label>${n}</label><input type="range" data-s="${id}" min="${a}" max="${b}" step="${c}" value="${v}"></div>`,o=(id,n,a)=>`<div class="row"><label>${n}</label><select data-s="${id}">${a.map(([v,t])=>`<option value="${v}" ${S[id]==v?'selected':''}>${t}</option>`).join('')}</select></div>`;
+const now=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim().replace(/^#(.)(.)(.)$/,'#$1$1$2$2$3$3');
+open('Оформление',o('t','Тема',[['dark','Ночь'],['light','Светлая'],['sepia','Сепия'],['black','Чёрная']])+COL.map((k,i)=>`<div class="row"><label>${['Фон','Панели','Текст','Акцент'][i]}</label><input type="color" data-c="${k}" value="${now(k)}"></div>`).join('')+r('r','Скругление',0,26,1,S.r??14)+o('ui','Шрифт меню',FONTS)+o('ff','Шрифт песен',FONTS)+r('fs','Размер',16,48,1,S.fs)+r('lh','Интервал',1.2,2.2,.1,S.lh)+o('fw','Насыщенность',[[400,'Обычная'],[700,'Жирная']])+o('al','Выравнивание',[['left','Слева'],['center','По центру']])+'<p>Свой шрифт (.ttf, .otf, .woff2)</p><input type="file" id="file" accept=".ttf,.otf,.woff,.woff2"><div class="row"><button id="def">Сбросить цвета</button></div>');
+sheet.querySelectorAll('[data-s]').forEach(e=>e.oninput=()=>{S[e.dataset.s]=e.value;if(e.dataset.s=='t'){delete S.c;css();look()}else css()});
+sheet.querySelectorAll('[data-c]').forEach(e=>e.oninput=()=>{S.c={...S.c,[e.dataset.c]:e.value};css()});
+$('#def').onclick=()=>{delete S.c;css();look()};
+$('#file').onchange=e=>{const rd=new FileReader();rd.onload=async()=>{if(!await addFont(rd.result))return alert('Этот файл не открылся как шрифт');try{save('font',rd.result)}catch{alert('Шрифт большой: он будет работать только до закрытия приложения')}S.ff='my,sans-serif';css();look()};rd.readAsDataURL(e.target.files[0])}}
+function menu(){open('Меню','<div id="m"></div>'+(cur?`<div class="row"><label>Скорость прокрутки</label><input type="range" id="sp" min="8" max="90" value="${speed}"></div>`:''));
 if(cur)$('#sp').oninput=e=>speed=+e.target.value;
-const items=[['Оформление',look],['Тюнер',tuner],['Метроном',metro],[S.lang=='ru'?'Українські пісні':'Русские песни',()=>{S.lang=S.lang=='ru'?'uk':'ru';css();q='';close();cur?history.back():home()}],['Добавить песню',()=>edit()]];
+const items=[['Тюнер',tuner],['Оформление',look],['Случайная песня',()=>{const a=all();a.length&&show(a[Math.random()*a.length|0])}],['Метроном',metro],[S.lang=='ru'?'Українські пісні':'Русские песни',()=>{S.lang=S.lang=='ru'?'uk':'ru';css();q='';close();cur?history.back():home()}],['Добавить песню',()=>edit()]];
 if(cur)items.push(['Редактировать',()=>edit(cur)],['Поделиться',()=>{const t=cur.title+'\n\n'+cur.text;navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)}]);
 $('#m').append(...items.map(a=>btn(...a)))}
-function edit(s){open(`<h2>${s?'Редактировать':'Новая песня'}</h2><input id="et" placeholder="Название" value="${s?esc(s.title):''}"><div class="row"><textarea id="ex" rows="9" style="font-family:monospace" placeholder="Аккорды пишите строкой над словами">${s?esc(s.text):''}</textarea></div><button id="ok" class="on">Сохранить</button>`);
+function edit(s){open(s?'Редактировать':'Новая песня',`<input id="et" placeholder="Название" value="${s?esc(s.title):''}"><div class="row"><textarea id="ex" rows="9" style="font-family:monospace" placeholder="Аккорды пишите строкой над словами">${s?esc(s.text):''}</textarea></div><button id="ok" class="on">Сохранить</button>`);
 $('#ok').onclick=()=>{const title=$('#et').value.trim(),text=$('#ex').value;if(!title)return $('#et').focus();
 const n={id:s?.id||'own'+Date.now(),n:s?.n||Math.max(0,...all().map(x=>x.n))+1,lang:s?.lang||S.lang,title,text};
 own=[...own.filter(x=>x.id!=n.id),n];save('own',own);close();cur?show(n,1):home()}}
@@ -82,13 +107,16 @@ function scroll(){if(scrolling){stopScroll();return render()}let last,y=scrollY;
 function stopScroll(){cancelAnimationFrame(scrolling);scrolling=0}
 async function wake(){try{await navigator.wakeLock.request('screen')}catch{}}
 function stopAudio(){clearInterval(timer);timer=0;stream?.getTracks().forEach(t=>t.stop());stream=null;ac?.close();ac=null}
-function metro(){open('<h2>Метроном</h2><div class="big" id="bv">80</div><div class="row"><input type="range" id="bpm" min="40" max="200" value="80"><button id="go">Старт</button></div>');
+function metro(){open('Метроном','<div class="big" id="bv">80</div><div class="row"><input type="range" id="bpm" min="40" max="200" value="80"><button id="go">Старт</button></div>');
 const run=()=>{clearInterval(timer);timer=setInterval(()=>{const o=ac.createOscillator();o.connect(ac.destination);o.start();o.stop(ac.currentTime+.04)},60000/$('#bpm').value)};
 $('#go').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('#go').textContent='Старт'}else{ac=ac||new AudioContext();run();$('#go').textContent='Стоп'}};$('#bpm').oninput=e=>{$('#bv').textContent=e.target.value;timer&&run()}}
-async function tuner(){open('<h2>Тюнер</h2><div class="big" id="note">—</div><p id="hz">Сыграйте одну струну</p><meter id="c" min="-50" max="50" low="-8" high="8" optimum="0" value="0"></meter><p>Гитара: E2 A2 D3 G3 H3 E4</p>');
-const tag=$('#note');try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(!tag.isConnected||!sheet.classList.contains('open'))return st.getTracks().forEach(t=>t.stop());stream=st}catch{$('#hz').textContent='Разрешите доступ к микрофону в настройках телефона';return}
-ac=new AudioContext();const an=ac.createAnalyser();an.fftSize=4096;ac.createMediaStreamSource(stream).connect(an);const b=new Float32Array(4096);
-timer=setInterval(()=>{an.getFloatTimeDomainData(b);const f=pitch(b,ac.sampleRate);if(!f)return;const m=12*Math.log2(f/440)+69,r=Math.round(m),c=Math.round((m-r)*100);tag.textContent=N[r%12]+(Math.floor(r/12)-1);$('#c').value=c;$('#hz').textContent=f.toFixed(1)+' Гц, '+(Math.abs(c)<6?'точно':c<0?'подтяните':'ослабьте')},100)}
+function tuner(){open('Тюнер','<div class="big" id="note">—</div><p id="hz" style="text-align:center">Нажмите «Начать» и сыграйте струну</p><meter id="c" min="-50" max="50" low="-8" high="8" optimum="0" value="0"></meter><div class="strings"></div><button id="go">Начать</button>');
+let target=0;const box=sheet.querySelector('.strings');
+[['E',82.41],['A',110],['D',146.83],['G',196],['H',246.94],['E',329.63]].forEach(([n,f])=>{const b=btn(n,()=>{const on=target!=f;target=on?f:0;[...box.children].forEach(x=>x.className='');if(on)b.className='on'});box.append(b)});
+$('#go').onclick=async()=>{const go=$('#go');if(stream){stopAudio();go.textContent='Начать';return}go.disabled=true;
+try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(!go.isConnected||!sheet.classList.contains('open'))return st.getTracks().forEach(t=>t.stop());stream=st}catch{$('#hz').textContent='Нет доступа к микрофону. Разрешите его в настройках телефона';go.disabled=false;return}
+go.disabled=false;go.textContent='Стоп';ac=new AudioContext();await ac.resume();const an=ac.createAnalyser();an.fftSize=4096;ac.createMediaStreamSource(stream).connect(an);const b=new Float32Array(4096);
+timer=setInterval(()=>{an.getFloatTimeDomainData(b);const f=pitch(b,ac.sampleRate);if(!f)return;const m=12*Math.log2(f/440)+69,r=Math.round(m),c=Math.round(target?1200*Math.log2(f/target):(m-r)*100);$('#note').textContent=SH[r%12]+(Math.floor(r/12)-1);$('#c').value=c;$('#hz').textContent=f.toFixed(1)+' Гц, '+(Math.abs(c)<6?'точно':c<0?'подтяните':'ослабьте')},100)}}
 // YIN: первый период с малой нормированной разностью
 function pitch(b,sr){if(Math.hypot(...b)/64<.01)return 0;const max=sr/60|0,d=[1];let sum=0;for(let t=1;t<max;t++){let v=0;for(let i=0;i<2048;i++)v+=(b[i]-b[i+t])**2;sum+=v;d[t]=v*t/sum}
 for(let t=sr/1200|0;t<max-1;t++)if(d[t]<.12){while(d[t+1]<d[t])t++;const a=d[t-1],c=d[t+1]??d[t];return sr/(t+(a-c)/(2*(a-2*d[t]+c)||1))}return 0}
@@ -97,5 +125,6 @@ let x0,y0,pinch;addEventListener('touchstart',e=>{const[a,b]=e.touches;x0=a.clie
 addEventListener('touchmove',e=>{const[a,b]=e.touches;if(cur&&pinch&&b){S.fs=Math.round(Math.min(48,Math.max(16,pinch[1]*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch[0])));css()}},{passive:true});
 addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(cur&&!pinch&&!sheet.contains(e.target)&&Math.abs(dx)>90&&Math.abs(t.clientY-y0)<50)step(dx<0?1:-1)});
 addEventListener('popstate',()=>{close();home()});document.addEventListener('visibilitychange',()=>document.hidden?close():cur&&wake());
+try{const f=load('font');f&&addFont(f)}catch{}
 css();home();
 </script></body></html>
