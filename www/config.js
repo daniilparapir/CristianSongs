@@ -1,3 +1,2 @@
-// Вставьте данные своего проекта Firebase (Project settings → General → Web API Key и Project ID).
-// Пока поля пустые, приложение работает офлайн, а добавление песен в облако отключено.
-const FB={projectId:'',apiKey:''};
+// Данные проекта Firebase. Ключ не секретный: базу защищают правила Firestore.
+const FB={projectId:'myapp-9f8cd',apiKey:'AIzaSyACl9a_N1F3_b3lQwi63ewgjPr8OfRMyeQ'};
