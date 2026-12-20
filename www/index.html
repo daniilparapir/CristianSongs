@@ -1,8 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Песенник</title><style>
-:root{--r:14px;--r2:26px;--ui:system-ui,sans-serif;--bg:#121729;--card:#1c2340;--tx:#f3f1ea;--mut:#98a0bd;--ac:#edb65b}
-[data-t=light]{--bg:#f7f8fc;--card:#fff;--tx:#171c30;--mut:#636b85;--ac:#a5650c}
-[data-t=sepia]{--bg:#efe3c8;--card:#f8efd9;--tx:#3b2c1b;--mut:#7d6a50;--ac:#974a1e}
-[data-t=black]{--bg:#000;--card:#111;--tx:#ddd;--mut:#777}
+:root{--r:14px;--r2:26px;--ui:system-ui,sans-serif;--bg:#121729;--card:color-mix(in srgb,var(--bg) 88%,var(--tx));--tx:#f3f1ea;--mut:color-mix(in srgb,var(--tx) 60%,var(--bg));--ac:#edb65b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px var(--ui);transition:background .3s,color .3s;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 header{position:sticky;top:0;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;z-index:2}
@@ -15,9 +12,8 @@ input[type=search],textarea,#et{width:100%}
 .song b{color:var(--ac);min-width:34px;font-family:Georgia,serif}.song span{flex:1}.song i{color:var(--mut);font-style:normal}
 #list,#text{animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateX(24px)}}
 #text{padding:8px 18px;line-height:var(--lh);font-size:var(--fs);font-family:var(--ff);font-weight:var(--fw);text-align:var(--al)}
-.l{min-height:.7em}.head{color:var(--mut);font-size:.8em}
-.s{display:inline-block;vertical-align:bottom;white-space:pre;text-align:left}.w{white-space:nowrap}.s em{display:block;font:700 .75em system-ui;color:var(--ac);min-height:1.3em;padding-right:.4em}
-nav[hidden]{display:none}nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--card);border-radius:22px;padding:6px;box-shadow:0 6px 24px #0006;z-index:3}
+.s{display:inline-block;vertical-align:bottom;white-space:pre;text-align:left}.s em{display:block;font:700 .75em system-ui;color:var(--ac);min-height:1.3em;padding-right:.4em}
+nav{display:none!important}nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--card);border-radius:22px;padding:6px;box-shadow:0 6px 24px #0006;z-index:3}
 nav button{flex:1;padding:10px 2px;font-size:14px}
 #sheet{position:fixed;inset:auto 0 0;height:82vh;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r2) var(--r2) 0 0;transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility .3s;z-index:4;box-shadow:0 -8px 40px #000a}
 #sheet.open{transform:none;visibility:visible}.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px}.top h2{margin:0;font-size:22px}
@@ -31,54 +27,61 @@ input[type=color]{width:60px;height:44px;padding:4px}
 label{flex:1}input[type=range]{flex:2;accent-color:var(--ac)}
 .big{font:700 64px Georgia;text-align:center;color:var(--ac)}meter{width:100%;height:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#text{margin:0;padding:8px 18px 40px;overflow-x:auto;white-space:pre;line-height:var(--lh);font-weight:var(--fw);animation:in .28s ease}#text b{color:var(--ac)}
+header.st{position:static}.tools{padding:0 16px 12px;border-bottom:1px solid var(--card);flex-wrap:nowrap;overflow-x:auto}.tools button{flex:1;white-space:nowrap}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.themes button{height:54px;border:2px solid #fff3}#sheet .themes .sel{box-shadow:0 0 0 3px var(--ac)}
+.card{margin:6px 16px;padding:14px;border-radius:var(--r);background:var(--card);display:flex;gap:10px;align-items:center}
+#sheet.tall{height:94vh}.tn{max-width:360px;margin:auto}.fl{font:30px Georgia;color:var(--mut)}.ind{position:relative;height:100px}.vl{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#4cd08a;opacity:.7}
+.dot{position:absolute;top:14px;width:50px;height:50px;margin-left:-25px;border-radius:50%;border:3px solid #4cd08a;background:var(--bg);display:grid;place-items:center;font-weight:700;transition:left .12s}.dot.ok{background:#4cd08a;color:#06210f}
+.nb{width:64px;height:64px;margin:-8px auto 4px;border-radius:50%;border:3px solid #4cd08a;display:grid;place-items:center;font:700 26px Georgia}#hz{text-align:center;margin:4px 0}
+.hd{position:relative;height:300px}.hd svg{position:absolute;left:50%;margin-left:-100px;height:300px;width:200px}.pg{position:absolute;width:58px;height:58px;border-radius:50%;border:3px solid #4cd08a;padding:0;font-weight:700;font-size:20px}#sheet .pg.on{background:#4cd08a;color:#06210f}
+.sw{flex:none}.sw input{width:44px;height:24px;accent-color:#4cd08a;vertical-align:middle}
 </style></head><body><main id="app"></main><nav id="nav"></nav><div id="sheet"></div>
-<script src="songs.js"></script><script>
+<script src="version.js"></script><script src="config.js"></script><script src="songs.js"></script><script>
 const $=s=>document.querySelector(s),app=$('#app'),sheet=$('#sheet');
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},save=(k,v)=>localStorage[k]=JSON.stringify(v);
-const S=Object.assign({t:'dark',fs:22,lh:1.5,ff:'Georgia,serif',fw:400,al:'left',ch:true,lang:'ru'},load('set',{}));
-let fav=load('fav',[]),own=load('own',[]),keys=load('keys',{}),orig=load('orig',{}),picked=load('picked',{}),cur=null,list=[],onlyFav=false,q='',speed=25,scrolling=0,ac,stream,timer;
+const TH={'Ночь':['#121729','#f3f1ea','#edb65b'],'Светлая':['#f7f8fc','#171c30','#8a5509'],'Сепия':['#efe3c8','#3b2c1b','#8c421a'],'Чёрная':['#000000','#dddddd','#edb65b'],'Лес':['#10231b','#e8f1e6','#8fd19e'],'Море':['#0b2633','#e4f4f8','#5fd0e0'],'Вино':['#2a111b','#f8e9ec','#f09aa8'],'Лаванда':['#efecfa','#271f45','#5b3fb0'],'Небо':['#e6f2fc','#10283d','#14639c'],'Мята':['#e7f6ef','#12302a','#116b55'],'Графит':['#24262b','#eceef2','#8ab4ff'],'Рассвет':['#fdebe3','#3d1f1a','#a83c22'],'Королевская':['#1b1240','#f1edff','#ffd166'],'Олива':['#2a2c18','#f1f0dc','#cbd16b'],'Роза':['#fbeaf1','#3b1528','#a82763'],'Контраст':['#000000','#ffffff','#ffee00']};
+const S=Object.assign({t:'Ночь',fs:16,fit:true,lh:1.45,ff:'Georgia,serif',fm:'monospace',fw:400,ch:false,lang:'ru'},load('set',{}));
+let cloud=load('cloud',[]),upd=null,fav=load('fav',[]),own=load('own',[]),keys=load('keys',{}),orig=load('orig',{}),picked=load('picked',{}),cur=null,list=[],onlyFav=false,q='',speed=25,scrolling=0,ac,stream,timer;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const all=()=>[...SONGS.map(s=>own.find(o=>o.id==s.id)||s),...own.filter(o=>!SONGS.some(s=>s.id==o.id))].filter(s=>s.lang==S.lang);
+const all=()=>[...SONGS,...cloud.slice().sort((a,b)=>a.n-b.n)].map(s=>own.find(o=>o.id==s.id)||s).concat(own.filter(o=>![...SONGS,...cloud].some(s=>s.id==o.id))).filter(s=>s.lang==S.lang);
 const CH=/^\(?[A-H][#b]?(m|maj|min|dim|aug|sus|add)?\d*(sus\d|add\d)?(\/[A-H][#b]?)?\)?$/;
 const lat=s=>s.replace(/[АВСЕНМ]/g,c=>'ABCEHM'['АВСЕНМ'.indexOf(c)]);
 const isCh=l=>{const w=lat(l).split(/[\s|–-]+/).filter(x=>x&&!/^(x?\d+x?|\d+р\.?)$/i.test(x));return w.length>0&&w.every(x=>CH.test(x))};
-const hasCh=s=>s.text.split('\n').some(isCh);
+const hasCh=s=>!!s.ch;
 const N=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','H'],SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','H'];
 const KEYS=['C','C#','Db','D','D#','Eb','E','F','F#','Gb','G','G#','Ab','A','A#','Bb','H'];
 const idx=(m,de)=>m=='B'&&de?10:({C:0,D:2,E:4,F:5,G:7,A:9,B:11,H:11}[m[0]]+(m[1]=='#')-(m[1]=='b')+12)%12;
+const xp=(l,k,names,de)=>{if(!k)return l;let o='';for(const m of l.matchAll(/\S+/g)){const t=tr(m[0],k,names,de);if(o.length<m.index)o=o.padEnd(m.index);else if(o&&!o.endsWith(' '))o+=' ';o+=t}return o};
 const tr=(c,n,names=N,de)=>n?lat(c).replace(/[A-H][#b]?/g,m=>names[(idx(m,de)+n+120)%12]):c;
-const chords=s=>s.text.split('\n').filter(isCh).flatMap(l=>lat(l).match(/[A-H][#b]?(m(?!aj))?[^\s|\/–-]*(\/[A-H][#b]?)?/g)||[]);
+const chords=s=>(s.ch||'').split('\n').filter(isCh).flatMap(l=>lat(l).match(/[A-H][#b]?(m(?!aj))?[^\s|\/–-]*(\/[A-H][#b]?)?/g)||[]);
 const german=s=>chords(s).some(c=>c.includes('H'));
 function origin(s){const c=chords(s).pop()||'C',m=c.match(/^([A-H][#b]?)(m(?!aj))?/);return{i:orig[s.id]??idx(m[1],german(s)),minor:!!m[2]}}
 const curKey=()=>{const o=origin(cur),i=(o.i+(keys[cur.id]||0)+12)%12;return(picked[cur.id]&&idx(picked[cur.id])==i?picked[cur.id]:N[i])+(o.minor?'m':'')};
-const COL=['bg','card','tx','ac'];
-function css(){const d=document.documentElement;d.dataset.t=S.t;for(const k of COL)S.c?.[k]?d.style.setProperty('--'+k,S.c[k]):d.style.removeProperty('--'+k);
+const COL=['bg','tx','ac'];
+function css(){const d=document.documentElement,t=TH[S.t]||TH['Ночь'];COL.forEach((k,i)=>d.style.setProperty('--'+k,S.c?.[k]||t[i]));
 d.style.setProperty('--ui',S.ui||'system-ui,sans-serif');d.style.setProperty('--r',(S.r??14)+'px');
-for(const k of['fs','lh','ff','fw','al'])document.body.style.setProperty('--'+k,k=='fs'?S.fs+'px':S[k]);save('set',S)}
+for(const k of['lh','fw'])document.body.style.setProperty('--'+k,S[k]);save('set',S);if(cur)render()}
 async function addFont(data){try{const f=new FontFace('my',`url(${data})`);await f.load();document.fonts.add(f);return true}catch{return false}}
 function btn(label,fn,on){const b=document.createElement('button');b.textContent=label;if(on)b.className='on';b.onclick=fn;return b}
 function bar(items){$('#nav').replaceChildren(...items.map(a=>btn(...a)))}
 function close(){sheet.classList.remove('open');stopAudio()}
-function open(title,html){stopAudio();sheet.innerHTML=`<div class="top"><h2>${title}</h2><button class="icon" id="x" aria-label="Закрыть">✕</button></div><div id="body">${html}</div>`;sheet.classList.add('open');$('#x').onclick=close}
+function open(title,html){stopAudio();sheet.classList.remove('tall');sheet.innerHTML=`<div class="top"><h2>${title}</h2><button class="icon" id="x" aria-label="Закрыть">✕</button></div><div id="body">${html}</div>`;sheet.classList.add('open');$('#x').onclick=close}
 function home(){cur=null;stopScroll();app.innerHTML=`<header><div class="row"><h1 style="flex:1">${S.lang=='ru'?'Песенник':'Співаник'}</h1><button class="icon ${onlyFav?'on':''}" id="of" aria-label="Избранное">★</button><button class="icon" id="mn" aria-label="Меню">☰</button></div><input type="search" id="q" placeholder="Номер, название или слова" value="${esc(q)}"></header><div id="list"></div>`;
 $('#q').oninput=e=>{q=e.target.value;fill()};fill();
 $('#of').onclick=()=>{onlyFav=!onlyFav;home()};$('#mn').onclick=menu;$('#nav').hidden=true}
-function fill(){const t=q.toLowerCase().trim();list=all().filter(s=>(!onlyFav||fav.includes(s.id))&&(!t||String(s.n)==t||(s.title+' '+s.text.split('\n').filter(l=>!isCh(l)).join(' ')).toLowerCase().includes(t)));
-$('#list').replaceChildren(...list.map(s=>{const b=btn('',()=>show(s));b.className='song';b.innerHTML=`<b>${s.n}</b><span>${esc(s.title)}</span><i>${fav.includes(s.id)?'★':''}${hasCh(s)?' ♪':''}</i>`;return b}));
-if(!list.length)$('#list').innerHTML='<p style="padding:16px">Здесь пока пусто. Измените запрос или добавьте песню через меню.</p>'}
-
+function fill(){const t=q.toLowerCase().trim(),L=$('#list');if(!L)return;list=all().filter(s=>(!onlyFav||fav.includes(s.id))&&(!t||String(s.n)==t||(s.title+' '+s.text).toLowerCase().includes(t)));
+L.replaceChildren(...list.map(s=>{const b=btn('',()=>show(s));b.className='song';b.innerHTML=`<b>${s.n}</b><span>${esc(s.title)}</span><i>${fav.includes(s.id)?'★':''}${s.ch?' ♪':''}</i>`;return b}));
+if(!list.length)L.innerHTML='<p style="padding:16px">Здесь пока пусто. Измените запрос или добавьте песню через меню.</p>'}
+function updBar(){if(!upd||cur||!$('#list')||$('#upd'))return;const d=document.createElement('div');d.id='upd';d.className='card';d.innerHTML=`<span style="flex:1">Доступна новая версия ${upd.v}</span>`;d.append(btn('Скачать',()=>updSheet()));$('#list').before(d)}
 function show(s,replace){if(!cur&&!replace)history.pushState(1,'');cur=s;stopScroll();close();render();scrollTo(0,0);wake()}
-function render(){const s=cur,ch=hasCh(s),k=keys[s.id]||0,L=s.text.split('\n'),de=german(s),names=/b|^F$/.test(picked[s.id]||'')?N:SH;let h='';
-for(let i=0;i<L.length;i++){const l=L[i].trimEnd();
-if(isCh(l)){if(!S.ch)continue;const m=[...l.matchAll(/[^\s|]+/g)];let x=L[i+1]||'';if(isCh(x))x='';else i++;
-const seg=(c,t)=>`<span class="s"><em>${esc(c)}</em>${esc(t)||' '}</span>`;
-const P=m.map((c,j)=>[tr(c[0],k,names,de),x.slice(c.index,m[j+1]?.index)]);if(m[0].index)P.unshift(['',x.slice(0,m[0].index)]);
-let out='',w='';for(const[c,t]of P)t.replace(/(\p{L})-(?=\p{L})/gu,'$1\u2011').split(/(?<=\s)(?=\S)/).forEach((part,i)=>{w+=seg(i?'':c,part);if(/\s$/.test(part)){out+=`<span class="w">${w}</span>`;w=''}});
-h+='<div class="l">'+out+(w&&`<span class="w">${w}</span>`)+'</div>'}
-else h+=`<div class="l${/^\s*(\d+\s*)?(куплет|припев|приспів|бридж)/i.test(l)?' head':''}">${esc(l.trim().replace(/(\p{L})-(?=\p{L})/gu,'$1\u2011'))}</div>`}
-app.innerHTML=`<header><div class="row"><button id="b">Назад</button><span style="flex:1"></span><button id="f">${fav.includes(s.id)?'★':'☆'}</button><button class="icon" id="p">‹</button><button class="icon" id="nx">›</button><button class="icon" id="mn">☰</button></div><h1>${s.n}. ${esc(s.title)}</h1></header><div id="text">${h}</div>`;
-$('#mn').onclick=menu;$('#nav').hidden=false;$('#b').onclick=()=>history.back();$('#f').onclick=()=>{fav=fav.includes(s.id)?fav.filter(i=>i!=s.id):[...fav,s.id];save('fav',fav);render()};$('#p').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
-bar([['Вид',look],...(ch?[['Аккорды',()=>{S.ch=!S.ch;css();render()},S.ch],['Тон '+curKey(),key]]:[]),[scrolling?'Стоп':'Прокрутка',scroll,!!scrolling]])}
+function fitText(){const t=$('#text');if(!t)return;t.style.fontSize=S.fs+'px';for(let i=0;i<2&&S.fit&&t.scrollWidth>t.clientWidth;i++)t.style.fontSize=Math.max(12,parseFloat(t.style.fontSize)*t.clientWidth/t.scrollWidth-.3)+'px'}
+function render(){const s=cur,ch=!!s.ch,show=ch&&S.ch,k=keys[s.id]||0,de=german(s),names=/b|^F$/.test(picked[s.id]||'')?N:SH;
+const h=(show?s.ch:s.text).split('\n').map(l=>show&&isCh(l)?`<b>${esc(xp(l,k,names,de))}</b>`:esc(l)).join('\n');
+app.innerHTML=`<header class="st"><div class="row"><button id="b">Назад</button><span style="flex:1"></span><button class="icon" id="f">${fav.includes(s.id)?'★':'☆'}</button>${ch?`<button id="ach" class="${S.ch?'on':''}" style="height:44px">Аккорды</button>`:''}</div><h1>${s.n}. ${esc(s.title)}</h1></header><div class="row tools" id="tools"></div><pre id="text" style="font-family:${show?S.fm:S.ff}">${h}</pre>`;
+$('#tools').append(btn('‹',()=>step(-1)),btn('Вид',look),...(show?[btn('Тон: '+curKey(),key)]:[]),btn(scrolling?'Стоп':'Прокрутка',scroll,!!scrolling),btn('›',()=>step(1)));
+$('#b').onclick=()=>history.back();$('#f').onclick=()=>{fav=fav.includes(s.id)?fav.filter(i=>i!=s.id):[...fav,s.id];save('fav',fav);render()};
+if(ch)$('#ach').onclick=()=>{S.ch=!S.ch;css()};fitText()}
 function step(d){const a=list.some(s=>s.id==cur.id)?list:all(),n=a[a.findIndex(s=>s.id==cur.id)+d];n&&show(n,1)}
 
 let fix=false;
@@ -88,23 +91,33 @@ const done=()=>{save('keys',keys);save('orig',orig);save('picked',picked);render
 sheet.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(fix){orig[cur.id]=idx(k);fix=false;keys[cur.id]=0;delete picked[cur.id]}else{keys[cur.id]=(idx(k)-o.i+12)%12;picked[cur.id]=k}done()});
 $('#res').onclick=()=>{keys[cur.id]=0;delete picked[cur.id];fix=false;done()};$('#fx').onclick=()=>{fix=!fix;key()}}
 const FONTS=[['system-ui,sans-serif','Обычный'],['Georgia,serif','С засечками'],['sans-serif-condensed,sans-serif','Узкий'],['sans-serif-light,sans-serif','Лёгкий'],['sans-serif-medium,sans-serif','Плотный'],['casual,cursive','Мягкий'],['cursive','Рукописный'],['monospace','Моно'],['my,sans-serif','Свой файл']];
+const FM=[['monospace','Моно'],['serif-monospace,monospace','Моно с засечками'],['my,monospace','Свой (моно) файл']];
 function look(){const r=(id,n,a,b,c,v)=>`<div class="row"><label>${n}</label><input type="range" data-s="${id}" min="${a}" max="${b}" step="${c}" value="${v}"></div>`,o=(id,n,a)=>`<div class="row"><label>${n}</label><select data-s="${id}">${a.map(([v,t])=>`<option value="${v}" ${S[id]==v?'selected':''}>${t}</option>`).join('')}</select></div>`;
-const now=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim().replace(/^#(.)(.)(.)$/,'#$1$1$2$2$3$3');
-open('Оформление',o('t','Тема',[['dark','Ночь'],['light','Светлая'],['sepia','Сепия'],['black','Чёрная']])+COL.map((k,i)=>`<div class="row"><label>${['Фон','Панели','Текст','Акцент'][i]}</label><input type="color" data-c="${k}" value="${now(k)}"></div>`).join('')+r('r','Скругление',0,26,1,S.r??14)+o('ui','Шрифт меню',FONTS)+o('ff','Шрифт песен',FONTS)+r('fs','Размер',16,48,1,S.fs)+r('lh','Интервал',1.2,2.2,.1,S.lh)+o('fw','Насыщенность',[[400,'Обычная'],[700,'Жирная']])+o('al','Выравнивание',[['left','Слева'],['center','По центру']])+'<p>Свой шрифт (.ttf, .otf, .woff2)</p><input type="file" id="file" accept=".ttf,.otf,.woff,.woff2"><div class="row"><button id="def">Сбросить цвета</button></div>');
-sheet.querySelectorAll('[data-s]').forEach(e=>e.oninput=()=>{S[e.dataset.s]=e.value;if(e.dataset.s=='t'){delete S.c;css();look()}else css()});
+const now=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
+open('Вид',`<div class="themes">${Object.keys(TH).map(n=>`<button data-th="${n}" class="${S.t==n?'sel':''}" style="background:${TH[n][0]};color:${TH[n][1]}">${n}<br><small style="color:${TH[n][2]}">Am F C</small></button>`).join('')}</div>`+COL.map((k,i)=>`<div class="row"><label>${['Фон','Текст','Акцент (аккорды)'][i]}</label><input type="color" data-c="${k}" value="${now(k)}"></div>`).join('')+r('r','Скругление',0,26,1,S.r??14)+r('fs','Размер текста',10,40,1,S.fs)+r('lh','Интервал',1.1,2.2,.05,S.lh)+`<div class="row"><button id="fit" class="${S.fit?'on':''}">По ширине экрана</button></div>`+o('fm','Шрифт аккордов и текста',FM)+o('ff','Шрифт песен без аккордов',FONTS)+o('ui','Шрифт меню',FONTS)+o('fw','Насыщенность',[[400,'Обычная'],[700,'Жирная']])+'<p>Свой шрифт (.ttf, .otf, .woff2)</p><input type="file" id="file" accept=".ttf,.otf,.woff,.woff2"><div class="row"><button id="def">Сбросить цвета</button></div>'+(cur?`<h3>Песня</h3><div class="row"><label>Скорость прокрутки</label><input type="range" id="sp" min="8" max="90" value="${speed}"></div><div class="row"><button id="ed">Редактировать</button><button id="sh">Поделиться</button></div>`:''));
+sheet.querySelectorAll('[data-s]').forEach(e=>e.oninput=()=>{S[e.dataset.s]=e.value;css()});
+sheet.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.t=b.dataset.th;delete S.c;css();look()});
 sheet.querySelectorAll('[data-c]').forEach(e=>e.oninput=()=>{S.c={...S.c,[e.dataset.c]:e.value};css()});
-$('#def').onclick=()=>{delete S.c;css();look()};
-$('#file').onchange=e=>{const rd=new FileReader();rd.onload=async()=>{if(!await addFont(rd.result))return alert('Этот файл не открылся как шрифт');try{save('font',rd.result)}catch{alert('Шрифт большой: он будет работать только до закрытия приложения')}S.ff='my,sans-serif';css();look()};rd.readAsDataURL(e.target.files[0])}}
-function menu(){open('Меню','<div id="m"></div>'+(cur?`<div class="row"><label>Скорость прокрутки</label><input type="range" id="sp" min="8" max="90" value="${speed}"></div>`:''));
-if(cur)$('#sp').oninput=e=>speed=+e.target.value;
-const items=[['Тюнер',tuner],['Оформление',look],['Случайная песня',()=>{const a=all();a.length&&show(a[Math.random()*a.length|0])}],['Метроном',metro],[S.lang=='ru'?'Українські пісні':'Русские песни',()=>{S.lang=S.lang=='ru'?'uk':'ru';css();q='';close();cur?history.back():home()}],['Добавить песню',()=>edit()]];
-if(cur)items.push(['Редактировать',()=>edit(cur)],['Поделиться',()=>{const t=cur.title+'\n\n'+cur.text;navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)}]);
-$('#m').append(...items.map(a=>btn(...a)))}
-function edit(s){open(s?'Редактировать':'Новая песня',`<input id="et" placeholder="Название" value="${s?esc(s.title):''}"><div class="row"><textarea id="ex" rows="9" style="font-family:monospace" placeholder="Аккорды пишите строкой над словами">${s?esc(s.text):''}</textarea></div><button id="ok" class="on">Сохранить</button>`);
-$('#ok').onclick=()=>{const title=$('#et').value.trim(),text=$('#ex').value;if(!title)return $('#et').focus();
-const n={id:s?.id||'own'+Date.now(),n:s?.n||Math.max(0,...all().map(x=>x.n))+1,lang:s?.lang||S.lang,title,text};
-own=[...own.filter(x=>x.id!=n.id),n];save('own',own);close();cur?show(n,1):home()}}
-
+$('#fit').onclick=()=>{S.fit=!S.fit;css();look()};$('#def').onclick=()=>{delete S.c;css();look()};
+if(cur){$('#sp').oninput=e=>speed=+e.target.value;$('#ed').onclick=()=>edit(cur);$('#sh').onclick=()=>{const t=cur.title+'\n\n'+(cur.ch||cur.text);navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)}}
+$('#file').onchange=e=>{const rd=new FileReader();rd.onload=async()=>{if(!await addFont(rd.result))return alert('Этот файл не открылся как шрифт');try{save('font',rd.result)}catch{alert('Шрифт большой: он будет работать только до закрытия приложения')}css();look()};rd.readAsDataURL(e.target.files[0])}}
+function menu(){const items=[['Тюнер',tuner],['Оформление',look],['Метроном',metro],['Случайная песня',()=>{const a=all();a.length&&show(a[Math.random()*a.length|0])}],[S.lang=='ru'?'Українські пісні':'Русские песни',()=>{S.lang=S.lang=='ru'?'uk':'ru';css();q='';close();cur?history.back():home()}],['Добавить песню (онлайн)',()=>edit()],['Обновления, версия '+APP_VERSION,()=>checkUpdate(true)]];
+open('Меню','<div id="m"></div>');$('#m').append(...items.map(a=>btn(...a)))}
+const FBU=()=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/songs`;
+async function cloudLoad(){if(!FB.projectId||!navigator.onLine)return;try{let tok='',docs=[];do{const r=await fetch(`${FBU()}?pageSize=300&key=${FB.apiKey}${tok?'&pageToken='+tok:''}`);if(!r.ok)throw 0;const j=await r.json();docs.push(...(j.documents||[]));tok=j.nextPageToken}while(tok);
+const c=docs.map(d=>{const f=d.fields||{},g=k=>f[k]?.stringValue??'';return{id:'c'+d.name.split('/').pop(),n:+(f.n?.integerValue??0),lang:g('lang')||'ru',title:g('title'),text:g('text'),...(g('ch')?{ch:g('ch')}:{})}});
+if(JSON.stringify(c)!=JSON.stringify(cloud)){cloud=c;try{save('cloud',cloud)}catch{}if(!cur&&!sheet.classList.contains('open')&&document.activeElement?.id!='q')fill()}}catch{}}
+async function checkUpdate(manual){try{const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest');if(!r.ok)throw 0;const j=await r.json(),a=(j.assets||[]).find(x=>/\.apk$/.test(x.name)),v=parseInt((j.tag_name||'').replace(/\D/g,''))||0;upd=a&&v>APP_VERSION?{v,url:a.browser_download_url,notes:j.body||''}:null}catch{if(manual)return open('Обновления','<p>Нет связи с GitHub. Проверьте интернет.</p>')}
+if(upd){manual?updSheet():updBar()}else if(manual)open('Обновления','<p>Установлена последняя версия: '+APP_VERSION+'.</p>')}
+const REPO='daniilparapir/CristianSongs';
+function updSheet(){open('Новая версия '+upd.v,`<p style="white-space:pre-wrap">${esc(upd.notes||'Улучшения и исправления.')}</p><button id="dl" class="on" style="width:100%;padding:16px">Скачать и установить</button><p>Файл скачается, затем откройте его и подтвердите установку поверх текущей версии. Ваше избранное и настройки сохранятся.</p>`);
+$('#dl').onclick=()=>{const B=window.Capacitor?.registerPlugin?.('Browser');B?B.open({url:upd.url}):window.open(upd.url,'_blank')}}
+function edit(s){const txt=s?(s.ch||s.text):'';open(s?'Редактировать':'Новая песня',`<input id="et" placeholder="Название" value="${s?esc(s.title):''}"><div class="row"><textarea id="ex" rows="12" style="font-family:monospace;white-space:pre;overflow:auto" wrap="off" placeholder="Аккорды пишите строкой над словами">${esc(txt)}</textarea></div><p id="msg" style="color:var(--ac)">${s?'Правка сохранится только на этом телефоне.':'Песня появится у всех, у кого есть интернет.'}</p><button id="ok" class="on">Сохранить</button>`);
+$('#ok').onclick=async()=>{const title=$('#et').value.trim(),all_=$('#ex').value.replace(/\r/g,'');if(!title)return $('#et').focus();const hc=all_.split('\n').some(isCh);
+const n={id:s?.id||'own'+Date.now(),n:s?.n||Math.max(0,...all().filter(x=>x.lang==S.lang).map(x=>x.n))+1,lang:s?.lang||S.lang,title,text:hc?all_.split('\n').filter(l=>!isCh(l)).join('\n'):all_,...(hc?{ch:all_}:{})};
+if(s){own=[...own.filter(x=>x.id!=n.id),n];save('own',own);close();show(n,1);return}
+if(!FB.projectId)return $('#msg').textContent='Облако Firebase не подключено (см. config.js).';if(!navigator.onLine)return $('#msg').textContent='Нет интернета: новые песни добавить нельзя.';
+try{const r=await fetch(FBU()+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{title:{stringValue:n.title},text:{stringValue:n.text},ch:{stringValue:n.ch||''},lang:{stringValue:n.lang},n:{integerValue:String(n.n)}}})});if(!r.ok)throw 0;await cloudLoad();close();home()}catch{$('#msg').textContent='Не удалось отправить песню. Попробуйте позже.'}}}
 function scroll(){if(scrolling){stopScroll();return render()}let last,y=scrollY;const f=t=>{if(last){if(Math.abs(y-scrollY)>3)y=scrollY;y+=speed*(t-last)/1000;scrollTo(0,y)}last=t;scrolling=requestAnimationFrame(f)};scrolling=requestAnimationFrame(f);const top=scrollY;render();scrollTo(0,top)}
 function stopScroll(){cancelAnimationFrame(scrolling);scrolling=0}
 async function wake(){try{await navigator.wakeLock.request('screen')}catch{}}
@@ -112,21 +125,27 @@ function stopAudio(){clearInterval(timer);timer=0;stream?.getTracks().forEach(t=
 function metro(){open('Метроном','<div class="big" id="bv">80</div><div class="row"><input type="range" id="bpm" min="40" max="200" value="80"><button id="go">Старт</button></div>');
 const run=()=>{clearInterval(timer);timer=setInterval(()=>{const o=ac.createOscillator();o.connect(ac.destination);o.start();o.stop(ac.currentTime+.04)},60000/$('#bpm').value)};
 $('#go').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('#go').textContent='Старт'}else{ac=ac||new AudioContext();run();$('#go').textContent='Стоп'}};$('#bpm').oninput=e=>{$('#bv').textContent=e.target.value;timer&&run()}}
-function tuner(){open('Тюнер','<div class="big" id="note">—</div><p id="hz" style="text-align:center">Нажмите «Начать» и сыграйте струну</p><meter id="c" min="-50" max="50" low="-8" high="8" optimum="0" value="0"></meter><div class="strings"></div><button id="go">Начать</button>');
-let target=0;const box=sheet.querySelector('.strings');
-[['E',82.41],['A',110],['D',146.83],['G',196],['H',246.94],['E',329.63]].forEach(([n,f])=>{const b=btn(n,()=>{const on=target!=f;target=on?f:0;[...box.children].forEach(x=>x.className='');if(on)b.className='on'});box.append(b)});
+const STR=[['E',2,82.41],['A',2,110],['D',3,146.83],['G',3,196],['H',3,246.94],['E',4,329.63]],PEG=[[2,0,0],[1,0,1],[0,0,2],[3,1,0],[4,1,1],[5,1,2]];
+function tuner(){const px=(i,r)=>(PEG.find(p=>p[0]==i)[1]?152:48);
+const lines=STR.map((_,i)=>{const p=PEG.find(q=>q[0]==i);return `<line id="ln${i}" x1="${p[1]?152:48}" y1="${75+p[2]*85}" x2="${80+i*8}" y2="300" stroke="#cfd3dc" stroke-width="2"/>`}).join('');
+open('Тюнер',`<div class="tn"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><span class="fl">♭</span><label class="sw">AUTO <input type="checkbox" id="auto" checked></label><span class="fl">♯</span></div><div class="ind"><i class="vl"></i><div id="dot" class="dot" style="left:50%">·</div></div><div class="nb" id="note">—</div><p id="hz">Нажмите «Начать» и сыграйте струну</p>
+<div class="hd"><svg viewBox="0 0 200 300"><defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#8a4a22"/><stop offset=".5" stop-color="#b9672f"/><stop offset="1" stop-color="#8a4a22"/></linearGradient></defs><path d="M62 40Q100 0 138 40L156 215Q158 255 150 300H50Q42 255 44 215Z" fill="url(#w)" stroke="#efe2c8" stroke-width="4"/>${lines}${PEG.map(p=>`<circle cx="${p[1]?152:48}" cy="${75+p[2]*85}" r="7" fill="#dfe3ea"/>`).join('')}</svg>${PEG.map(p=>`<button class="pg" data-i="${p[0]}" style="${p[1]?'right':'left'}:0;top:${46+p[2]*85}px">${STR[p[0]][0]}</button>`).join('')}</div><button id="go" class="on" style="width:100%;padding:16px;margin-top:10px">Начать</button></div>`);
+sheet.classList.add('tall');let manual=-1;const auto=$('#auto'),mark=i=>sheet.querySelectorAll('.pg').forEach(b=>b.classList.toggle('on',+b.dataset.i==i));
+sheet.querySelectorAll('.pg').forEach(b=>b.onclick=()=>{manual=+b.dataset.i;auto.checked=false;mark(manual)});auto.onchange=()=>{if(auto.checked){manual=-1;mark(-1)}};
 $('#go').onclick=async()=>{const go=$('#go');if(stream){stopAudio();go.textContent='Начать';return}go.disabled=true;
 try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(!go.isConnected||!sheet.classList.contains('open'))return st.getTracks().forEach(t=>t.stop());stream=st}catch{$('#hz').textContent='Нет доступа к микрофону. Разрешите его в настройках телефона';go.disabled=false;return}
 go.disabled=false;go.textContent='Стоп';ac=new AudioContext();await ac.resume();const an=ac.createAnalyser();an.fftSize=4096;ac.createMediaStreamSource(stream).connect(an);const b=new Float32Array(4096);
-timer=setInterval(()=>{an.getFloatTimeDomainData(b);const f=pitch(b,ac.sampleRate);if(!f)return;const m=12*Math.log2(f/440)+69,r=Math.round(m),c=Math.round(target?1200*Math.log2(f/target):(m-r)*100);$('#note').textContent=SH[r%12]+(Math.floor(r/12)-1);$('#c').value=c;$('#hz').textContent=f.toFixed(1)+' Гц, '+(Math.abs(c)<6?'точно':c<0?'подтяните':'ослабьте')},100)}}
+timer=setInterval(()=>{an.getFloatTimeDomainData(b);const f=pitch(b,ac.sampleRate);if(!f)return;let i=manual;if(i<0){i=0;STR.forEach((x,j)=>{if(Math.abs(Math.log(f/x[2]))<Math.abs(Math.log(f/STR[i][2])))i=j})}
+const c=Math.round(1200*Math.log2(f/STR[i][2])),ok=Math.abs(c)<=5,d=$('#dot');d.style.left=Math.max(8,Math.min(92,50+c*.84))+'%';d.className='dot'+(ok?' ok':'');d.textContent=ok?'✓':(c>0?'+':'')+c;$('#note').innerHTML=STR[i][0]+'<sup style="font-size:12px">'+STR[i][1]+'</sup>';mark(i);
+sheet.querySelectorAll('line').forEach((l,j)=>{l.setAttribute('stroke',j==i?'#4cd08a':'#cfd3dc');l.setAttribute('stroke-width',j==i?4:2)});$('#hz').textContent=f.toFixed(1)+' Гц · '+(ok?'строй точный':c<0?'подтяните струну':'ослабьте струну')},100)}}
 // YIN: первый период с малой нормированной разностью
 function pitch(b,sr){if(Math.hypot(...b)/64<.01)return 0;const max=sr/60|0,d=[1];let sum=0;for(let t=1;t<max;t++){let v=0;for(let i=0;i<2048;i++)v+=(b[i]-b[i+t])**2;sum+=v;d[t]=v*t/sum}
 for(let t=sr/1200|0;t<max-1;t++)if(d[t]<.12){while(d[t+1]<d[t])t++;const a=d[t-1],c=d[t+1]??d[t];return sr/(t+(a-c)/(2*(a-2*d[t]+c)||1))}return 0}
 
 let x0,y0,pinch;addEventListener('touchstart',e=>{const[a,b]=e.touches;x0=a.clientX;y0=a.clientY;pinch=b?[Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),+S.fs]:null},{passive:true});
-addEventListener('touchmove',e=>{const[a,b]=e.touches;if(cur&&pinch&&b){S.fs=Math.round(Math.min(48,Math.max(16,pinch[1]*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch[0])));css()}},{passive:true});
-addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(cur&&!pinch&&!sheet.contains(e.target)&&Math.abs(dx)>90&&Math.abs(t.clientY-y0)<50)step(dx<0?1:-1)});
+addEventListener('touchmove',e=>{const[a,b]=e.touches;if(cur&&pinch&&b){S.fs=Math.round(Math.min(40,Math.max(10,pinch[1]*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch[0])));css()}},{passive:true});
+addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(cur&&!pinch&&$('#text').scrollWidth<=$('#text').clientWidth+2&&!sheet.contains(e.target)&&Math.abs(dx)>90&&Math.abs(t.clientY-y0)<50)step(dx<0?1:-1)});
 addEventListener('popstate',()=>{close();home()});document.addEventListener('visibilitychange',()=>document.hidden?close():cur&&wake());
 try{const f=load('font');f&&addFont(f)}catch{}
-css();home();
+css();home();checkUpdate();cloudLoad();setInterval(cloudLoad,30000);addEventListener('online',()=>{cloudLoad();checkUpdate()});
 </script></body></html>
