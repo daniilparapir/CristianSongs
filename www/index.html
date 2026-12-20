@@ -12,7 +12,7 @@ input[type=search],textarea,#et{width:100%}
 .song b{color:var(--ac);min-width:34px;font-family:Georgia,serif}.song span{flex:1}.song i{color:var(--mut);font-style:normal}
 #list,#text{animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateX(24px)}}
 #text{padding:8px 18px;line-height:var(--lh);font-size:var(--fs);font-family:var(--ff);font-weight:var(--fw);text-align:var(--al)}
-.s{display:inline-block;vertical-align:bottom;white-space:pre;text-align:left}.s em{display:block;font:700 .75em system-ui;color:var(--ac);min-height:1.3em;padding-right:.4em}
+.s{display:inline-block;vertical-align:bottom;white-space:pre;text-align:left}.s em{display:block;font:700 .75em system-ui;color:var(--ac);min-height:1.3em;padding-right:.15em}
 nav{display:none!important}nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--card);border-radius:22px;padding:6px;box-shadow:0 6px 24px #0006;z-index:3}
 nav button{flex:1;padding:10px 2px;font-size:14px}
 #sheet{position:fixed;inset:auto 0 0;height:82vh;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r2) var(--r2) 0 0;transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility .3s;z-index:4;box-shadow:0 -8px 40px #000a}
@@ -28,7 +28,7 @@ label{flex:1}input[type=range]{flex:2;accent-color:var(--ac)}
 .big{font:700 64px Georgia;text-align:center;color:var(--ac)}meter{width:100%;height:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #text{padding:8px 18px 40px;line-height:var(--lh);font-size:var(--fs);font-family:var(--ff);font-weight:var(--fw);animation:in .28s ease}
-.l{min-height:.7em}.head{color:var(--mut);font-size:.8em}.s{display:inline-block;vertical-align:bottom;white-space:pre;text-align:left}.s em{display:block;font:700 .75em system-ui;color:var(--ac);min-height:1.3em;padding-right:.4em}
+.l{min-height:.7em}.head{color:var(--mut);font-size:.8em}.s{display:inline-block;vertical-align:bottom;white-space:pre;text-align:left}.s em{display:block;font:700 .75em system-ui;color:var(--ac);min-height:1.3em;padding-right:.15em}
 .w{white-space:pre}.g{display:inline-block;vertical-align:bottom;white-space:nowrap}.tabs button{flex:1;padding:10px 4px}
 header.st{position:static}.tools{padding:0 16px 12px;border-bottom:1px solid var(--card);flex-wrap:nowrap;overflow-x:auto}.tools button{flex:1;white-space:nowrap}
 .themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.themes button{height:54px;border:2px solid #fff3}#sheet .themes .sel{box-shadow:0 0 0 3px var(--ac)}
@@ -82,7 +82,14 @@ function updBar(){if(!upd||cur||!$('#list')||$('#upd'))return;const d=document.c
 function show(s,replace){if(!cur&&!replace)history.pushState(1,'');cur=s;stopScroll();close();render();scrollTo(0,0);wake()}
 const HEAD=/^\s*(\d+\s*)?(куплет|припев|приспів|бридж)/i,hy=t=>t.replace(/(\p{L})-(?=\p{L})/gu,'$1\u2011');
 const seg=(c,t)=>`<span class="s"><em>${esc(c)}</em>${esc(t.replace(/ {3,}/g,'  '))||' '}</span>`;
-function chordLine(l,x,k,names,de){const m=[...l.matchAll(/\S+/g)],P=m.map((c,j)=>[tr(c[0],k,names,de),x.slice(c.index,m[j+1]?.index)]);if(m[0]?.index&&x.slice(0,m[0].index))P.unshift(['',x.slice(0,m[0].index)]);
+const cv=document.createElement('canvas').getContext('2d');cv.font='18px Roboto,system-ui,sans-serif';const wd=t=>cv.measureText(t).width;
+// Положение аккорда считаем в пикселях шрифта старого приложения (Roboto 18), затем ищем букву, над которой он стоял
+function chordLine(l,x,k,names,de){const m=[...l.matchAll(/\S+/g)];if(!m.length)return '';
+if(!x.trim())return m.map(c=>`<span class="w">${seg(tr(c[0],k,names,de),'  ')}</span>`).join('');
+const W=[0];for(let i=1;i<=x.length;i++)W[i]=wd(x.slice(0,i));
+const ix=m.map(c=>{const px=wd(l.slice(0,c.index));let b=0;for(let i=1;i<=x.length;i++)if(Math.abs(W[i]-px)<Math.abs(W[b]-px))b=i;return b});
+for(let j=1;j<ix.length;j++)if(ix[j]<ix[j-1])ix[j]=ix[j-1];
+const P=m.map((c,j)=>[tr(c[0],k,names,de),x.slice(ix[j],ix[j+1])]);if(ix[0]>0)P.unshift(['',x.slice(0,ix[0])]);
 let out='',w='';for(const[c,t]of P)hy(t).split(/(?<=\s)(?=\S)/).forEach((part,i)=>{w+=seg(i?'':c,part);if(/\s$/.test(part)){out+=`<span class="w">${w}</span>`;w=''}});return out+(w&&`<span class="w">${w}</span>`)}
 const words=l=>hy(l.trim()).split(/\s+/).filter(x=>x).map(x=>`<span class="w">${esc(x)} </span>`).join('');
 function fit(){document.querySelectorAll('#text .l:not(.head)').forEach(l=>{if(!l.querySelector('.g')){const w=[...l.children];for(let i=0;i<w.length;){const n=w.length-i==3?3:2,g=document.createElement('span');g.className='g';l.insertBefore(g,w[i]);g.append(...w.slice(i,i+=n))}}
