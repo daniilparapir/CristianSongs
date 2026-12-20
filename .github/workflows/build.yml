@@ -1,4 +1,5 @@
 on: {push: {branches: [main]}, workflow_dispatch: {}}
+permissions: {contents: write}
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -8,11 +9,19 @@ jobs:
         with: {node-version: 22}
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 21}
+      - run: echo "const APP_VERSION=${{ github.run_number }};" > www/version.js
       - run: npm install
       - run: npx cap add android
       - run: sed -i 's#</manifest>#<uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/></manifest>#' android/app/src/main/AndroidManifest.xml
+      - run: sed -i 's/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName "1.0"/versionName "1.${{ github.run_number }}"/' android/app/build.gradle
       - run: npx capacitor-assets generate --android
       - run: npx cap sync android
-      - run: cd android && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
-        with: {name: pesennik-apk, path: android/app/build/outputs/apk/debug/*.apk}
+      # один и тот же ключ подписи в каждой сборке, иначе обновление не встанет поверх старой версии
+      - run: mkdir -p ~/.android && cp keystore/debug.keystore ~/.android/debug.keystore
+      - run: cd android && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../pesennik.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Версия ${{ github.run_number }}
+          body: ${{ github.event.head_commit.message }}
+          files: pesennik.apk
