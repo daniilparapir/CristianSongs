@@ -254,24 +254,32 @@ async function putLocalAudio(id,file){const db=await audioDb();return new Promis
 async function getLocalAudio(id){const db=await audioDb();return new Promise((resolve,reject)=>{const tx=db.transaction('tracks','readonly'),r=tx.objectStore('tracks').get(id);r.onsuccess=()=>{db.close();resolve(r.result||null)};r.onerror=()=>{db.close();reject(r.error)}})}
 async function deleteLocalAudio(id){const db=await audioDb();return new Promise((resolve,reject)=>{const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').delete(id);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
 async function manageBacking(){
- const current=cur.audioUrl?`<p class="editor-help">Сейчас у этой песни есть общая минусовка:</p><audio controls preload="metadata" src="${esc(cur.audioUrl)}" style="width:100%"></audio><div class="reader-rule"></div>`:'<p class="editor-help">У этой песни пока нет общей минусовки.</p>';
- open('Минусовка',`${current}<p class="editor-help">Любой слушатель может загрузить минусовку для этой песни. Поддерживаются MP3, M4A, AAC, WAV, OGG и WebM. Максимальный размер — 20 МБ. Новая загрузка станет общей для всех.</p><input id="backingfile" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/x-wav,audio/ogg,audio/webm,.mp3,.m4a,.aac,.wav,.ogg,.webm"><p id="uploadmsg" class="editor-help">Выбери аудиофайл и нажми «Загрузить для всех».</p><button id="uploadback" class="on" style="width:100%">Загрузить для всех</button>`);
- $('#uploadback').onclick=async()=>{const f=$('#backingfile').files[0],m=$('#uploadmsg'),b=$('#uploadback');if(!f){m.textContent='Сначала выбери аудиофайл.';return}b.disabled=true;m.textContent='Загружаю в общее хранилище…';try{const url=await uploadBacking(f,cur.id);await saveAudioUrl(url);close();render()}catch(e){m.textContent=e.message||'Не удалось загрузить минусовку.';b.disabled=false}};
+ const song={...cur};const originalSongId=song.id;
+ const current=song.audioUrl?`<p class="editor-help">Сейчас у этой песни есть общая минусовка:</p><audio controls preload="metadata" src="${esc(song.audioUrl)}" style="width:100%"></audio><div class="reader-rule"></div>`:'<p class="editor-help">У этой песни пока нет общей минусовки.</p>';
+ open('Минусовка',`${current}<p class="editor-help">Любой слушатель может загрузить минусовку для этой песни. Поддерживаются MP3, M4A, AAC, WAV, OGG и WebM. Максимальный размер — 20 МБ. Новая загрузка станет общей для всех.</p><input id="backingfile" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/x-wav,audio/ogg,audio/webm,.mp3,.m4a,.aac,.wav,.ogg,.webm"><p id="uploadmsg" class="editor-help">Выбери аудиофайл — загрузка начнётся автоматически.</p><button id="uploadback" class="on" style="width:100%" disabled>Выбери аудиофайл</button>`);
+ const input=$('#backingfile'),msg=$('#uploadmsg'),button=$('#uploadback');let busy=false;
+ const startUpload=async file=>{
+  if(!file||busy)return;busy=true;input.disabled=true;button.disabled=true;button.textContent='Загружаю…';msg.textContent='Загружаю минусовку в общее хранилище…';
+  try{const url=await uploadBacking(file,originalSongId);await saveAudioUrl(url,song);if(cur&&cur.id===originalSongId){cur.id=song.id;cur.docName=song.docName;cur.audioUrl=url;}close();if(cur)render();}
+  catch(e){msg.textContent=(e&&e.message)||'Не удалось загрузить минусовку. Попробуй ещё раз.';busy=false;input.disabled=false;button.disabled=false;button.textContent='Повторить загрузку';}
+ };
+ input.onchange=()=>{const file=input.files&&input.files[0];if(file){button.disabled=false;button.textContent='Загрузить для всех';startUpload(file)}};
+ button.onclick=()=>{const file=input.files&&input.files[0];if(file)startUpload(file);else msg.textContent='Сначала выбери аудиофайл.'};
 }
-async function saveAudioUrl(url){
+async function saveAudioUrl(url,song=cur){
  const token=await authToken();
- if(cur.docName){
-  const r=await fetch(`https://firestore.googleapis.com/v1/${cur.docName}?key=${FB.apiKey}&updateMask.fieldPaths=audioUrl`,{method:'PATCH',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({fields:{audioUrl:{stringValue:url}}})});
+ if(song.docName){
+  const r=await fetch(`https://firestore.googleapis.com/v1/${song.docName}?key=${FB.apiKey}&updateMask.fieldPaths=audioUrl`,{method:'PATCH',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({fields:{audioUrl:{stringValue:url}}})});
   if(!r.ok)throw new Error('Firebase не сохранил ссылку. Проверь правила Firestore.');
-  cur.audioUrl=url;cloud=cloud.map(x=>x.id===cur.id?{...x,audioUrl:url}:x);
+  song.audioUrl=url;cloud=cloud.map(x=>x.id===song.id?{...x,audioUrl:url}:x);
  }else{
   // Bundled/local songs get a Firestore document on their first shared backing upload.
-  const fields={title:{stringValue:cur.title||''},text:{stringValue:cur.text||''},ch:{stringValue:cur.ch||''},lang:{stringValue:cur.lang||S.lang},n:{integerValue:String(Number(cur.n)||0)},audioUrl:{stringValue:url}};
+  const fields={title:{stringValue:song.title||''},text:{stringValue:song.text||''},ch:{stringValue:song.ch||''},lang:{stringValue:song.lang||S.lang},n:{integerValue:String(Number(song.n)||0)},audioUrl:{stringValue:url}};
   const r=await fetch(FBU()+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({fields})});
   if(!r.ok)throw new Error('Не удалось привязать минусовку к песне в Firebase. Проверь правила Firestore.');
-  const created=await r.json();cur.docName=created.name;cur.id='c'+created.name.split('/').pop();cur.audioUrl=url;
-  cloud=cloud.filter(x=>(x.title||'').trim().toLocaleLowerCase('ru')!==(cur.title||'').trim().toLocaleLowerCase('ru'));
-  cloud.push({...cur});
+  const created=await r.json();song.docName=created.name;song.id='c'+created.name.split('/').pop();song.audioUrl=url;
+  cloud=cloud.filter(x=>(x.title||'').trim().toLocaleLowerCase('ru')!==(song.title||'').trim().toLocaleLowerCase('ru'));
+  cloud.push({...song});
  }
  save('cloud',cloud);
 }
