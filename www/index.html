@@ -1,9 +1,11 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Песенник</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--r:14px;--r2:26px;--ui:'Google Sans Flex',system-ui,sans-serif;--bg:#121729;--card:color-mix(in srgb,var(--bg) 88%,var(--tx));--tx:#f3f1ea;--mut:color-mix(in srgb,var(--tx) 60%,var(--bg));--ac:#edb65b}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Песенник</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&display=swap');
+
+:root{--r:14px;--r2:26px;--ui:system-ui,sans-serif;--bg:#121729;--card:color-mix(in srgb,var(--bg) 88%,var(--tx));--tx:#f3f1ea;--mut:color-mix(in srgb,var(--tx) 60%,var(--bg));--ac:#edb65b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px var(--ui);transition:background .3s,color .3s;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 header{position:sticky;top:0;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;z-index:2}
-h1{font:600 28px var(--ui);margin:4px 0 10px}
+h1{font:600 28px Georgia,serif;margin:4px 0 10px}
 button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:0;border-radius:var(--r);padding:11px 14px}
 button{transition:filter .15s,background .2s}button:active{filter:brightness(1.3)}
 .on{background:var(--ac)!important;color:var(--bg)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
@@ -11,7 +13,7 @@ input[type=search],textarea,#et{width:100%}
 .song{display:flex;gap:14px;width:100%;text-align:left;background:none;padding:14px 16px;content-visibility:auto;contain-intrinsic-height:54px}
 .song b{color:var(--ac);min-width:34px;font-family:Georgia,serif}.song span{flex:1}.song i{color:var(--mut);font-style:normal}
 #list,#text{animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateX(24px)}}
-#text{padding:10px 12px calc(48px + env(safe-area-inset-bottom));line-height:1.35;font-size:var(--fs);font-family:var(--ff);font-weight:var(--fw);text-align:left}
+#text{padding:8px 18px;line-height:var(--lh);font-size:var(--fs);font-family:var(--ff);font-weight:var(--fw);text-align:var(--al)}
 .s{display:inline-block;vertical-align:bottom;white-space:pre;text-align:left}.s em{display:block;font:700 .75em system-ui;color:var(--ac);min-height:1.3em;padding-right:.15em}
 nav{display:none!important}nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--card);border-radius:22px;padding:6px;box-shadow:0 6px 24px #0006;z-index:3}
 nav button{flex:1;padding:10px 2px;font-size:14px}
@@ -27,8 +29,8 @@ input[type=color]{width:60px;height:44px;padding:4px}
 label{flex:1}input[type=range]{flex:2;accent-color:var(--ac)}
 .big{font:700 64px Georgia;text-align:center;color:var(--ac)}meter{width:100%;height:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#text{padding:10px 12px calc(48px + env(safe-area-inset-bottom));width:100%;max-width:none;line-height:1.35;font-size:var(--fs);font-family:var(--ff);font-weight:var(--fw);text-align:left;animation:in .28s ease}
-.l{min-height:.7em}.head{color:var(--mut);font-size:.8em}.s{display:inline-block;vertical-align:bottom;white-space:pre;text-align:left}.s em{display:block;font:700 .75em var(--ui);color:var(--ac);min-height:1.3em;padding-right:.15em}
+#text{padding:8px 18px 40px;line-height:var(--lh);font-size:var(--fs);font-family:var(--ff);font-weight:var(--fw);animation:in .28s ease}
+.l{min-height:.7em}.head{color:var(--mut);font-size:.8em}.s{display:inline-block;vertical-align:bottom;white-space:pre;text-align:left}.s em{display:block;font:700 .75em system-ui;color:var(--ac);min-height:1.3em;padding-right:.15em}
 .w{white-space:pre}.g{display:inline-block;vertical-align:bottom;white-space:nowrap}.tabs button{flex:1;padding:10px 4px}
 header.st{position:static}.tools{padding:0 16px 12px;border-bottom:1px solid var(--card);flex-wrap:nowrap;overflow-x:auto}.tools button{flex:1;white-space:nowrap}
 .themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.themes button{height:54px;border:2px solid #fff3}#sheet .themes .sel{box-shadow:0 0 0 3px var(--ac)}
@@ -41,16 +43,13 @@ header.st{position:static}.tools{padding:0 16px 12px;border-bottom:1px solid var
 .pg{position:absolute;width:58px;height:58px;border-radius:50%;border:4px solid #6f778a;padding:0;font:700 22px system-ui;color:#1b2030;transition:box-shadow .2s,border-color .2s}
 #sheet .pg{background:radial-gradient(circle at 35% 30%,#fff,#bcc2cd 55%,#6e7686)}#sheet .pg.sel{border-color:#fff;box-shadow:0 0 0 3px #fff8}#sheet .pg.hit{border-color:#f5a524;box-shadow:0 0 14px #f5a524aa}#sheet .pg.ok{border-color:#35d07f;box-shadow:0 0 18px #35d07f;animation:pulse .9s ease-out}
 
-:root{color-scheme:dark light}
-body{padding-bottom:calc(24px + env(safe-area-inset-bottom));font-family:var(--ui)}
+:root{color-scheme:dark light} body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 header{backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
-#text{padding:10px 12px calc(48px + env(safe-area-inset-bottom));width:100%;max-width:none;text-align:left;overflow:visible;font-family:'Google Sans Flex',system-ui,sans-serif;font-variation-settings:'opsz' 32}
-#text .l{width:100%;max-width:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;column-gap:.72em;row-gap:.14em;margin:0 0 .28em;}
-#text .lyric-word{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-width:0;max-width:100%;white-space:nowrap;line-height:1.25;}
-#text .lyric-word .chord{display:block;min-height:1.12em;color:var(--ac);font:700 .48em/1.1 'Google Sans Flex',system-ui,sans-serif;white-space:nowrap;}
-#text .lyric-word .word{display:block;white-space:nowrap;}
-#text .lyric-spacer{height:.65em;min-height:.65em}
-#text .head{display:block;color:var(--mut);font-size:.78em;margin:.9em 0 .35em;}
+#text{padding:10px 8px 48px;width:100%;max-width:none;text-align:left;overflow-wrap:anywhere}
+#text .l{width:100%;max-width:none;display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 0;justify-content:flex-start}
+#text .g{display:inline-flex;flex:0 0 25%;width:25%;max-width:25%;white-space:normal;vertical-align:bottom;overflow:visible}
+#text .w{display:inline-block;white-space:pre-wrap;min-width:0}
+#text .s{white-space:pre-wrap;max-width:100%}#text .s em{font-size:.68em;min-height:1.25em;line-height:1.15}
 .toolbar-main{display:flex;gap:8px;align-items:center;padding:0 12px 10px}.toolbar-main button{flex:1;min-height:48px}
 .theme-toggle{font-size:20px!important;border-radius:16px!important;min-width:54px}
 .editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.editor-grid button{min-height:44px}
@@ -58,14 +57,38 @@ header{backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 88%,tra
 .editor-help{font-size:13px;color:var(--mut);line-height:1.5}
 .audio-panel{padding:14px;border:1px solid color-mix(in srgb,var(--tx) 15%,transparent);border-radius:16px;margin:12px 0}
 .audio-panel audio{width:100%;margin-top:8px}
-@media(max-width:520px){#text{padding-left:8px;padding-right:8px}#text .lyric-word{max-width:100%}}
+@media(max-width:520px){#text{padding-left:5px;padding-right:5px}#text .g{flex-basis:25%;width:25%;max-width:25%}#text{font-size:var(--fs)}}
+
+:root{--font-song:'Google Sans Flex','Google Sans',Arial,sans-serif}
+body,button,input,select,textarea{font-family:var(--font-song)!important}
+header{position:sticky;top:0;z-index:20;padding-top:calc(8px + env(safe-area-inset-top));backdrop-filter:blur(16px);transition:padding .24s ease,background .24s ease}
+.home-header,.reader-header{display:flex;flex-direction:column;gap:8px}
+.home-main,.reader-main{overflow:hidden;max-height:230px;opacity:1;transform:translateY(0);transition:max-height .26s ease,opacity .2s ease,transform .26s ease,margin .26s ease}
+header.compact .home-main,header.compact .reader-main{max-height:0;opacity:0;transform:translateY(-12px);margin:0}
+header input[type=search]{width:100%;min-height:48px;border-radius:16px;background:color-mix(in srgb,var(--tx) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--tx) 13%,transparent);font-size:16px;padding:12px 16px}
+header h1{font-family:var(--font-song)!important;font-size:clamp(21px,5vw,27px);font-weight:650;line-height:1.2;margin:5px 0 8px}
+#text{width:100%;max-width:none;padding:14px 14px calc(48px + env(safe-area-inset-bottom));font-family:var(--font-song)!important;font-size:var(--fs,30px);line-height:var(--lh,1.42);font-weight:400;text-align:left;overflow-wrap:normal;word-break:normal;hyphens:none}
+#text .lyric-line{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;column-gap:.38em;row-gap:.14em;width:100%;min-width:0;margin:0 0 .28em;text-align:left}
+#text .word-pair{display:inline-flex;flex:0 0 auto;flex-direction:column;align-items:flex-start;justify-content:flex-end;vertical-align:bottom;white-space:nowrap;max-width:100%;line-height:1.08}
+#text .chord-label{display:block;min-height:1.25em;padding:0 .04em;color:var(--ac);font-family:var(--font-song)!important;font-size:.57em;font-weight:700;line-height:1.15;white-space:nowrap}
+#text .lyric-word{display:block;font:inherit;line-height:1.12;white-space:nowrap}
+#text .section-heading{font-size:.72em;line-height:1.25;color:var(--mut);margin:1.05em 0 .4em;font-weight:600}
+#text .line-gap{height:.42em}
+#text .chord-only{color:var(--ac);font-size:.65em}
+#text .chord-only .word-pair{display:inline-flex}
+.tools{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:0 0 8px;margin:6px 0 0;border:0}
+.tools button{flex:0 0 auto;min-height:42px;padding:9px 14px;white-space:nowrap}
+.theme-toggle{font-size:22px!important;min-width:48px;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent)!important;border-radius:16px!important;background:color-mix(in srgb,var(--tx) 9%,var(--bg))!important}
+.theme-toggle:active{transform:scale(.94)}
+@media(max-width:520px){#text{padding-left:12px;padding-right:12px}#text .lyric-line{column-gap:.3em}}
+@media(prefers-reduced-motion:reduce){.home-main,.reader-main,header{transition:none!important}}
 </style></head><body><main id="app"></main><nav id="nav"></nav><div id="sheet"></div>
 <script src="config.js"></script><script src="songs.js"></script><script>
 const $=s=>document.querySelector(s),app=$('#app'),sheet=$('#sheet');
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},save=(k,v)=>localStorage[k]=JSON.stringify(v);
 const TH={'Тёмная':['#111318','#f4f1e9','#d6b36a'],'Светлая':['#f5f6fa','#171923','#76551b']};
-const S=Object.assign({t:'Тёмная',fs:30,lh:1.35,ff:"'Google Sans Flex',system-ui,sans-serif",fw:400,ch:true,lang:'ru'},load('set',{}));
-S.ff="'Google Sans Flex',system-ui,sans-serif";
+const S=Object.assign({t:'Тёмная',fs:30,lh:1.42,ff:'Google Sans Flex, Google Sans, Arial, sans-serif',fw:400,ch:true,lang:'ru'},load('set',{}));
+S.ff='Google Sans Flex, Google Sans, Arial, sans-serif';
 let cloud=load('cloud',[]),upd=null,fav=load('fav',[]),own=load('own',[]),keys=load('keys',{}),orig=load('orig',{}),picked=load('picked',{}),cur=null,list=[],onlyFav=false,q='',speed=25,scrolling=0,ac,stream,timer;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const all=()=>[...SONGS,...cloud.slice().sort((a,b)=>a.n-b.n)].map(s=>own.find(o=>o.id==s.id)||s).concat(own.filter(o=>![...SONGS,...cloud].some(s=>s.id==o.id))).filter(s=>s.lang==S.lang);
@@ -84,70 +107,69 @@ function origin(s){const c=chords(s).pop()||'C',m=c.match(/^([A-H][#b]?)(m(?!aj)
 const curKey=()=>{const o=origin(cur),i=(o.i+(keys[cur.id]||0)+12)%12;return(picked[cur.id]&&idx(picked[cur.id])==i?picked[cur.id]:N[i])+(o.minor?'m':'')};
 const COL=['bg','tx','ac'];
 function css(){const d=document.documentElement,t=TH[S.t]||TH['Тёмная'],b=document.body.style;COL.forEach((k,i)=>d.style.setProperty('--'+k,S.c?.[k]||t[i]));
-d.style.setProperty('--ui',"'Google Sans Flex',system-ui,sans-serif");d.style.setProperty('--r','18px');
-b.setProperty('--fs',S.fs+'px');b.setProperty('--lh',S.lh);b.setProperty('--ff',S.ff);b.setProperty('--fw',S.fw);save('set',S)}
+d.style.setProperty('--ui','Google Sans Flex, Google Sans, Arial, sans-serif');d.style.setProperty('--r','18px');
+b.setProperty('--fs',S.fs+'px');b.setProperty('--lh',S.lh);b.setProperty('--ff','Google Sans Flex, Google Sans, Arial, sans-serif');b.setProperty('--fw',S.fw);save('set',S)}
 let fq;const fitSoon=()=>{cancelAnimationFrame(fq);fq=requestAnimationFrame(fit)};
 async function addFont(data){try{const f=new FontFace('my',`url(${data})`);await f.load();document.fonts.add(f);return true}catch{return false}}
 function btn(label,fn,on){const b=document.createElement('button');b.textContent=label;if(on)b.className='on';b.onclick=fn;return b}
 function bar(items){$('#nav').replaceChildren(...items.map(a=>btn(...a)))}
 function close(){sheet.classList.remove('open');stopAudio()}
 function open(title,html){stopAudio();sheet.classList.remove('tall');sheet.innerHTML=`<div class="top"><h2>${title}</h2><button class="icon" id="x" aria-label="Закрыть">✕</button></div><div id="body">${html}</div>`;sheet.classList.add('open');$('#x').onclick=close}
-function home(){cur=null;stopScroll();app.innerHTML=`<header><div class="row"><h1 style="flex:1">${S.lang=='ru'?'Песенник':'Співаник'}</h1><button class="icon ${onlyFav?'on':''}" id="of" aria-label="Избранное">★</button><button class="icon theme-toggle" id="theme" aria-label="Переключить тему">☼</button><button class="icon" id="mn" aria-label="Меню">＋</button></div><input type="search" id="q" placeholder="Номер, название или слова" value="${esc(q)}"></header><div id="list"></div>`;
+function home(){cur=null;stopScroll();app.innerHTML=`<header class="home-header" id="homeHeader"><div class="home-main"><div class="row"><h1 style="flex:1">${S.lang=='ru'?'Песенник':'Співаник'}</h1><button class="icon ${onlyFav?'on':''}" id="of" aria-label="Избранное">★</button><button class="icon theme-toggle" id="theme" aria-label="Переключить тему">${S.t==='Тёмная'?'☀':'☾'}</button><button class="icon" id="mn" aria-label="Меню">＋</button></div></div><input type="search" id="q" placeholder="Номер, название или слова" value="${esc(q)}"></header><div id="list"></div>`;
 let dq;$('#q').oninput=e=>{q=e.target.value;clearTimeout(dq);dq=setTimeout(fill,120)};fill();
 $('#of').onclick=()=>{onlyFav=!onlyFav;home()};$('#theme').onclick=toggleTheme;$('#mn').onclick=menu;$('#nav').hidden=true}
 function fill(){const t=q.toLowerCase().trim(),L=$('#list');if(!L)return;list=all().filter(s=>(!onlyFav||fav.includes(s.id))&&(!t||String(s.n)==t||(s._q||(s._q=(s.title+' '+s.text).toLowerCase())).includes(t)));
 L.innerHTML=list.length?list.map(s=>`<button class="song" data-id="${s.id}"><b>${s.n}</b><span>${esc(s.title)}</span><i>${fav.includes(s.id)?'★':''}${s.ch?' ♪':''}</i></button>`).join(''):'<p style="padding:16px">Здесь пока пусто. Измените запрос или добавьте песню через меню.</p>';
 L.onclick=e=>{const b=e.target.closest('.song');if(b)show(list.find(x=>x.id==b.dataset.id))}}
 function show(s,replace){if(!cur&&!replace)history.pushState(1,'');cur=s;stopScroll();close();render();scrollTo(0,0);wake()}
-const HEAD=/^\s*(\d+\s*)?(куплет|припев|приспів|бридж)/i;
-const hy=t=>t.replace(/(\p{L})-(?=\p{L})/gu,'$1\u2011');
-function makeWords(line,withChords=true,k=0,names=SH,de=false){
-  const tokens=line.trim().split(/\s+/).filter(Boolean),out=[];let pending='';
-  for(const token of tokens){
-    const m=withChords?token.match(/^\[([^\]]+)\](.*)$/):null;
-    if(m){if(!m[2]){pending=m[1];continue;}out.push({word:m[2],chord:tr(m[1],k,names,de)});pending='';}
-    else{out.push({word:token.replace(/^\[[^\]]+\]/,''),chord:pending?tr(pending,k,names,de):''});pending='';}
+const HEAD=/^\s*(\d+\s*)?(куплет|припев|приспів|бридж)/i,hy=t=>t.replace(/(\p{L})-(?=\p{L})/gu,'$1\u2011');
+const seg=(c,t)=>`<span class="word-pair"><span class="chord-label">${c?esc(c):' '}</span><span class="lyric-word">${esc(t)}</span></span>`;
+const cv=document.createElement('canvas').getContext('2d');
+function chordLine(l,x,k,names,de){
+  const chords=[...l.matchAll(/\S+/g)], words=[...x.matchAll(/\S+/g)];
+  if(!words.length)return '';
+  const assigned=new Map();
+  if(words.length&&chords.length){
+    const measure=document.createElement('canvas').getContext('2d');
+    const style=getComputedStyle(document.querySelector('#text')||document.body);
+    measure.font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const width=t=>measure.measureText(t).width;
+    const starts=[0];for(let i=1;i<=x.length;i++)starts[i]=width(x.slice(0,i));
+    chords.forEach(ch=>{
+      const target=width(l.slice(0,ch.index));let best=0,dist=Infinity;
+      words.forEach((w,i)=>{const d=Math.abs(starts[w.index]-target);if(d<dist){dist=d;best=i}});
+      assigned.set(best,tr(ch[0],k,names,de));
+    });
   }
-  return out;
+  return words.map((w,i)=>seg(assigned.get(i)||'',w[0])).join('');
 }
-function oldChordWords(chordLine,lyricLine,k,names,de){
-  const words=lyricLine.trim().split(/\s+/).filter(Boolean).map(word=>({word,chord:''}));
-  const marks=[...chordLine.matchAll(/\S+/g)];
-  if(!words.length)return [];
-  for(const mark of marks){
-    const target=mark.index/Math.max(1,chordLine.length)*lyricLine.length;
-    let best=0,dist=Infinity,pos=0;
-    words.forEach((w,i)=>{const d=Math.abs(pos-target);if(d<dist){dist=d;best=i;}pos+=w.word.length+1;});
-    words[best].chord=tr(mark[0],k,names,de);
-  }
-  return words;
-}
-function wordRows(words){
-  if(!words.length)return '<div class="l lyric-spacer"></div>';
-  let html='';
-  for(let i=0;i<words.length;i+=4){
-    html+='<div class="l">'+words.slice(i,i+4).map(({word,chord})=>`<span class="lyric-word"><span class="chord">${chord?esc(chord):'&nbsp;'}</span><span class="word">${esc(hy(word))}</span></span>`).join('')+'</div>';
-  }
-  return html;
-}
+const words=(l,withChords=true)=>{
+  const tokens=l.trim().split(/\s+/).filter(Boolean);
+  return tokens.map(token=>{
+    const m=withChords&&token.match(/^\[([^\]]+)\](.*)$/);
+    return m?seg(m[1],m[2]):seg('',token);
+  }).join('');
+};
+function fit(){/* Natural browser layout keeps word/chord pairs together. */}
 function render(){
-  const s=cur,ch=!!s.ch||/\[[A-H][#b]?(?:m|maj|sus|dim|aug)?\]/.test(s.text||''),show=ch&&S.ch,k=keys[s.id]||0,de=german(s),names=/b|^F$/.test(picked[s.id]||'')?N:SH,L=(show&&s.ch?s.ch:s.text).split('\n');let h='';
-  for(let i=0;i<L.length;i++){
-    const line=L[i].trimEnd();
-    if(!line.trim()){h+='<div class="l lyric-spacer"></div>';continue;}
-    if(HEAD.test(line)){h+=`<div class="l head">${esc(line.trim())}</div>`;continue;}
-    if(show&&isCh(line)){
-      const next=L[i+1]??'';
-      if(next.trim()&&!isCh(next)&&!HEAD.test(next)){h+=wordRows(oldChordWords(line,next,k,names,de));i++;}
-      else h+=wordRows(line.split(/\s+/).filter(Boolean).map(c=>({word:'',chord:tr(c,k,names,de)})));
-      continue;
-    }
-    h+=wordRows(makeWords(line,show,k,names,de));
-  }
-  app.innerHTML=`<header class="st"><div class="row"><button id="b">Назад</button><span style="flex:1"></span><button class="icon theme-toggle" id="theme" aria-label="Тема">☼</button><button class="icon" id="f">${fav.includes(s.id)?'★':'☆'}</button>${ch?`<button id="ach" class="${S.ch?'on':''}" style="height:44px">Аккорды</button>`:''}</div><h1>${s.n}. ${esc(s.title)}</h1></header><div class="row tools" id="tools"></div>${s.audioUrl?`<div class="audio-panel" style="margin:8px 10px"><b>Минусовка</b><audio controls preload="none" src="${esc(s.audioUrl)}"></audio></div>`:''}<div id="text">${h}</div>`;
-  $('#tools').append(btn('‹',()=>step(-1)),btn('Вид',look),...(show?[btn('Тон: '+curKey(),key)]:[]),btn(scrolling?'Стоп':'Прокрутка',scroll,!!scrolling),btn('›',()=>step(1)));
-  $('#b').onclick=()=>history.back();$('#theme').onclick=toggleTheme;$('#f').onclick=()=>{fav=fav.includes(s.id)?fav.filter(i=>i!=s.id):[...fav,s.id];save('fav',fav);render()};
-  if(ch)$('#ach').onclick=()=>{S.ch=!S.ch;render()};
+ const s=cur,ch=!!s.ch||/\[[A-H][#b]?(?:m|maj|sus|dim|aug)?\]/.test(s.text||''),show=ch&&S.ch,k=keys[s.id]||0,de=german(s),names=/b|^F$/.test(picked[s.id]||'')?N:SH,L=(show&&s.ch?s.ch:s.text).split('\n');let h='';
+ for(let i=0;i<L.length;i++){
+   const line=L[i].trimEnd();
+   if(show&&isCh(line)){
+     let lyric=L[i+1]??'';
+     if(!lyric.trim()||isCh(lyric)||HEAD.test(lyric)){h+='<div class="lyric-line chord-only">'+words(line,false)+'</div>';continue;}
+     i++;
+     h+=`<div class="lyric-line">${chordLine(line,lyric,k,names,de)}</div>`;
+   } else if(!line.trim()) h+='<div class="line-gap" aria-hidden="true"></div>';
+   else if(HEAD.test(line)) h+=`<div class="section-heading">${esc(line.trim())}</div>`;
+   else h+=`<div class="lyric-line">${words(line,show)}</div>`;
+ }
+ app.innerHTML=`<header class="reader-header" id="readerHeader"><div class="reader-main"><div class="row"><button id="b">Назад</button><span style="flex:1"></span><button class="icon theme-toggle" id="theme" aria-label="Переключить тему">${S.t==='Тёмная'?'☀':'☾'}</button><button class="icon" id="f">${fav.includes(s.id)?'★':'☆'}</button>${ch?`<button id="ach" class="${S.ch?'on':''}" style="height:44px">Аккорды</button>`:''}</div><h1>${s.n}. ${esc(s.title)}</h1><div class="row tools" id="tools"></div></div><input type="search" id="reader-search" placeholder="Поиск песни…" value="${esc(q)}" aria-label="Поиск песни"></header>${s.audioUrl?`<div class="audio-panel" style="margin:8px 10px"><b>Минусовка</b><audio controls preload="none" src="${esc(s.audioUrl)}"></audio></div>`:''}<main id="text">${h}</main>`;
+ $('#tools').append(btn('‹',()=>step(-1)),btn('Размер текста',look),...(show?[btn('Тон: '+curKey(),key)]:[]),btn(scrolling?'Стоп':'Прокрутка',scroll,!!scrolling),btn('›',()=>step(1)));
+ $('#b').onclick=()=>history.back();$('#theme').onclick=toggleTheme;$('#f').onclick=()=>{fav=fav.includes(s.id)?fav.filter(i=>i!=s.id):[...fav,s.id];save('fav',fav);render()};
+ if(ch)$('#ach').onclick=()=>{S.ch=!S.ch;render()};
+ const search=$('#reader-search');let dq;search.oninput=e=>{q=e.target.value;clearTimeout(dq);dq=setTimeout(()=>{home();const field=$('#q');if(field){field.value=q;field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()}},180)};
+ fit();
 }
 function step(d){const a=list.some(s=>s.id==cur.id)?list:all(),n=a[a.findIndex(s=>s.id==cur.id)+d];n&&show(n,1)}
 
@@ -159,10 +181,10 @@ sheet.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k
 $('#res').onclick=()=>{keys[cur.id]=0;delete picked[cur.id];fix=false;done()};$('#fx').onclick=()=>{fix=!fix;key()}}
 const FONTS=[['system-ui,sans-serif','Обычный'],['Georgia,serif','С засечками'],['sans-serif-condensed,sans-serif','Узкий'],['sans-serif-light,sans-serif','Лёгкий'],['sans-serif-medium,sans-serif','Плотный'],['casual,cursive','Мягкий'],['cursive','Рукописный'],['monospace','Моно'],['my,sans-serif','Свой файл']];
 function look(){const sl=(k,a,b,c)=>`<input type="range" data-s="${k}" min="${a}" max="${b}" step="${c}" value="${S[k]}">`;
-open('Вид',`<div class="row"><label>Размер текста: <b id="fv">${S.fs}</b></label></div><div class="row"><button class="icon" id="fm">A−</button>${sl('fs',12,64,1)}<button class="icon" id="fp">A+</button></div><div class="row"><label>Интервал</label>${sl('lh',1.1,2.2,.05)}</div>`+(cur?`<div class="row"><label>Скорость прокрутки</label><input type="range" id="sp" min="8" max="90" value="${speed}"></div><div class="row"><button id="ed">Редактировать</button><button id="sh">Поделиться</button></div>`:''));
+open('Вид',`<div class="row"><label>Размер текста: <b id="fv">${S.fs}</b></label></div><div class="row"><button class="icon" id="fm">A−</button>${sl('fs',16,72,1)}<button class="icon" id="fp">A+</button></div><div class="row"><label>Интервал</label>${sl('lh',1.1,2.2,.05)}</div>`+(cur?`<div class="row"><label>Скорость прокрутки</label><input type="range" id="sp" min="8" max="90" value="${speed}"></div><div class="row"><button id="ed">Редактировать</button><button id="sh">Поделиться</button></div>`:''));
 const set=(k,v)=>{S[k]=v;css();fitSoon();$('#fv').textContent=S.fs};
 sheet.querySelectorAll('[data-s]').forEach(e=>e.oninput=()=>set(e.dataset.s,parseFloat(e.value)));
-const bump=d=>{set('fs',Math.min(64,Math.max(12,S.fs+d)));sheet.querySelector('[data-s=fs]').value=S.fs};$('#fm').onclick=()=>bump(-1);$('#fp').onclick=()=>bump(1);
+const bump=d=>{set('fs',Math.min(72,Math.max(16,S.fs+d)));sheet.querySelector('[data-s=fs]').value=S.fs};$('#fm').onclick=()=>bump(-1);$('#fp').onclick=()=>bump(1);
 if(cur){$('#sp').oninput=e=>speed=+e.target.value;$('#ed').onclick=()=>edit(cur);$('#sh').onclick=()=>{const t=cur.title+'\n\n'+(cur.ch||cur.text);navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)}}}
 function toggleTheme(){S.t=S.t==='Тёмная'?'Светлая':'Тёмная';delete S.c;css();if(cur)render();else home()}
 function menu(){open('Песенник',`<div id="m"></div>`);const m=$('#m');m.append(btn('＋  Добавить песню',()=>edit()),btn('Размер текста',()=>look()),btn('Случайная песня',()=>{const a=all();a.length&&show(a[Math.random()*a.length|0])}));}
@@ -187,6 +209,15 @@ async function wake(){}
 function stopAudio(){}
 let x0,y0;addEventListener('touchstart',e=>{const a=e.touches[0];x0=a.clientX;y0=a.clientY},{passive:true});addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(cur&&!sheet.contains(e.target)&&Math.abs(dx)>90&&Math.abs(t.clientY-y0)<50)step(dx<0?1:-1)});
 addEventListener('popstate',()=>{close();home()});document.addEventListener('visibilitychange',()=>document.hidden?close():cur&&wake());
+let lastScrollY=0,scrollTick=false;
+addEventListener('scroll',()=>{
+ if(scrollTick)return;scrollTick=true;
+ requestAnimationFrame(()=>{
+  const y=window.scrollY,header=document.querySelector('#readerHeader, #homeHeader');
+  if(header){if(y<24||y<lastScrollY-5)header.classList.remove('compact');else if(y>lastScrollY+5)header.classList.add('compact');}
+  lastScrollY=y;scrollTick=false;
+ });
+},{passive:true});
 try{const f=load('font');f&&addFont(f)}catch{}
 css();home();cloudLoad();setInterval(cloudLoad,30000);addEventListener('online',cloudLoad);
 </script></body></html>
