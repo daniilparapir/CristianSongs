@@ -134,11 +134,40 @@ header input[type=search]{position:relative;z-index:2;flex:0 0 auto;min-width:0;
 @media(prefers-reduced-motion:reduce){.home-main,.reader-main{transition:none!important}}
 
 
+
+/* Clean, restrained reader interface */
+:root{--bg:#292b2e;--card:#35373a;--tx:#f0f0ed;--mut:#b8b9b6;--ac:#d5b879;--header-motion:260ms;--header-ease:cubic-bezier(.22,.7,.18,1)}
+body{background:var(--bg);color:var(--tx)}
+button,input,select,textarea{background:var(--card);border-radius:12px}
+header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.reader-header{padding-bottom:8px}
+.reader-top{margin:0 0 8px}
+.reader-spacer{flex:1}
+.reader-header h1{font-size:clamp(20px,5vw,25px);font-weight:600;letter-spacing:-.02em;margin:8px 0 12px}
+.tools{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:7px;padding:2px 0 5px;overscroll-behavior-x:contain}
+.tools::-webkit-scrollbar{display:none}
+.tools button{min-height:44px;border-radius:12px;background:var(--card);font-size:14px;padding:10px 13px}
+#text{padding:14px 14px calc(48px + env(safe-area-inset-bottom));font-size:var(--fs,30px)}
+.audio-panel{margin:10px 14px;padding:13px;background:var(--card);border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);border-radius:14px}
+.audio-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.audio-panel audio{display:block;width:100%;margin-top:10px}
+.small-action{padding:7px 10px;font-size:13px}
+.backing-sheet{display:flex;flex-direction:column;gap:12px}
+.file-pick{display:block;text-align:center;padding:15px;border:1px dashed color-mix(in srgb,var(--tx) 30%,transparent);border-radius:12px;background:var(--bg)}
+#backingFile{width:100%;padding:10px}
+.muted-note{color:var(--mut)}
+.home-header{gap:8px}
+.home-header input[type=search]{border-radius:12px;background:var(--card)}
+.song{border-bottom:1px solid color-mix(in srgb,var(--tx) 7%,transparent)}
+/* Header motion uses transform/opacity only; its layout box stays stable. */
+.home-main,.reader-main{max-height:460px!important;height:auto!important;overflow:hidden!important;opacity:1;transform:translate3d(0,0,0);transition:max-height 280ms var(--header-ease),opacity 190ms ease,transform 280ms var(--header-ease)!important;will-change:auto}
+header.compact .home-main,header.compact .reader-main{max-height:0!important;opacity:0;transform:translate3d(0,-10px,0);margin:0!important;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.home-main,.reader-main{transition:none!important}}
 </style></head><body><main id="app"></main><nav id="nav"></nav><div id="sheet"></div>
 <script src="config.js"></script><script src="songs.js"></script><script>
 const $=s=>document.querySelector(s),app=$('#app'),sheet=$('#sheet');
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},save=(k,v)=>localStorage[k]=JSON.stringify(v);
-const TH={'Тёмная':['#111318','#f4f1e9','#d6b36a'],'Светлая':['#f5f6fa','#171923','#76551b']};
+const TH={'Тёмная':['#292b2e','#f2f1ed','#d5b879'],'Светлая':['#f4f4f1','#202124','#80652d']};
 const S=Object.assign({t:'Тёмная',fs:30,lh:1.42,ff:'Google Sans Flex, Google Sans, Arial, sans-serif',fw:400,ch:true,lang:'ru'},load('set',{}));
 S.ff='Google Sans Flex, Google Sans, Arial, sans-serif';
 let cloud=load('cloud',[]),upd=null,fav=load('fav',[]),own=load('own',[]),keys=load('keys',{}),orig=load('orig',{}),picked=load('picked',{}),cur=null,list=[],onlyFav=false,q='',speed=25,scrolling=0,ac,stream,timer;
@@ -216,11 +245,10 @@ function render(){
    else if(HEAD.test(line)) h+=`<div class="section-heading">${esc(line.trim())}</div>`;
    else h+=`<div class="lyric-line">${words(line,show)}</div>`;
  }
- app.innerHTML=`<header class="reader-header" id="readerHeader"><div class="reader-main"><div class="row"><button id="b">Назад</button><span style="flex:1"></span><button class="icon theme-toggle" id="theme" aria-label="Переключить тему">${S.t==='Тёмная'?'☀':'☾'}</button><button class="icon" id="f">${fav.includes(s.id)?'★':'☆'}</button>${ch?`<button id="ach" class="${S.ch?'on':''}" style="height:44px">Аккорды</button>`:''}</div><h1>${s.n}. ${esc(s.title)}</h1><div class="row tools" id="tools"></div></div><input type="search" id="reader-search" placeholder="Поиск песни…" value="${esc(q)}" aria-label="Поиск песни"></header>${s.audioUrl?`<div class="audio-panel" style="margin:8px 10px"><b>Минусовка</b><audio controls preload="none" src="${esc(s.audioUrl)}"></audio></div>`:''}<main id="text">${h}</main>`;
- $('#tools').append(btn('‹',()=>step(-1)),btn('Размер текста',look),...(show?[btn('Тон: '+curKey(),key)]:[]),btn(scrolling?'Стоп':'Прокрутка',scroll,!!scrolling),btn('›',()=>step(1)));
- $('#b').onclick=()=>history.back();$('#theme').onclick=toggleTheme;$('#f').onclick=()=>{fav=fav.includes(s.id)?fav.filter(i=>i!=s.id):[...fav,s.id];save('fav',fav);render()};
- if(ch)$('#ach').onclick=()=>{S.ch=!S.ch;render()};
- const search=$('#reader-search');let dq;search.oninput=e=>{q=e.target.value;clearTimeout(dq);dq=setTimeout(()=>{home();const field=$('#q');if(field){field.value=q;field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()}},180)};
+ app.innerHTML=`<header class="reader-header" id="readerHeader"><div class="reader-main"><div class="row reader-top"><button id="b">Назад</button><span class="reader-spacer"></span><button class="icon theme-toggle" id="theme" aria-label="Переключить тему">${S.t==='Тёмная'?'☀':'☾'}</button></div><h1>${s.n}. ${esc(s.title)}</h1><div class="row tools" id="tools"></div></div></header>${s.audioUrl?`<div class="audio-panel" id="backingPlayer"><div class="audio-title"><b>Минусовка</b><button id="changeBacking" class="small-action">Заменить</button></div><audio controls preload="none" src="${esc(s.audioUrl)}"></audio></div>`:''}<main id="text">${h}</main>`;
+ $('#tools').append(btn('‹',()=>step(-1)),btn('Размер',look),...(ch?[btn(S.ch?'Аккорды ✓':'Аккорды',()=>{S.ch=!S.ch;render()},S.ch)]:[]),...(show?[btn('Тон: '+curKey(),key)]:[]),btn(scrolling?'Стоп':'Прокрутка',scroll,!!scrolling),btn(s.audioUrl?'Минусовка ✓':'＋ Минусовка',backing),btn('›',()=>step(1)));
+ $('#b').onclick=()=>history.back();$('#theme').onclick=toggleTheme;
+ $('#changeBacking')?.addEventListener('click',backing);
  fit();
 }
 function step(d){const a=list.some(s=>s.id==cur.id)?list:all(),n=a[a.findIndex(s=>s.id==cur.id)+d];n&&show(n,1)}
@@ -255,22 +283,47 @@ if(s?.docName){const fields={title:{stringValue:n.title},text:{stringValue:n.tex
 else{if(!FB.projectId)throw new Error('Firebase не настроен.');const token=await authToken();const r=await fetch(FBU()+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({fields:{title:{stringValue:n.title},text:{stringValue:n.text},ch:{stringValue:n.ch||''},lang:{stringValue:n.lang},n:{integerValue:String(n.n)},audioUrl:{stringValue:n.audioUrl||''}}})});if(!r.ok)throw new Error('Firebase отклонил добавление песни.');const created=await r.json();n.docName=created.name;n.id='c'+created.name.split('/').pop();}
 await cloudLoad();close();const saved=all().find(x=>x.id===n.id)||n;show(saved,1);
 }catch(e){msg.textContent=e.message||'Не удалось сохранить. Проверьте интернет и настройки Firebase.';$('#ok').disabled=false}}}
+async function backing(){
+ if(!cur)return;
+ const song=cur;
+ open('Минусовка',`<div class="backing-sheet"><p class="editor-help">Добавь аудиофайл к этой песне. После сохранения он будет доступен всем пользователям общей библиотеки.</p>${song.audioUrl?`<div class="audio-panel"><b>Текущая минусовка</b><audio controls preload="metadata" src="${esc(song.audioUrl)}"></audio></div>`:'<p class="muted-note">Минусовка пока не добавлена.</p>'}<label class="file-pick" for="backingFile">Выбрать аудиофайл</label><input id="backingFile" type="file" accept="audio/*"><p id="backingStatus" class="editor-help">Поддерживаются MP3, M4A, AAC и другие аудиоформаты.</p><button id="saveBacking" class="on" style="width:100%;padding:15px">Загрузить и сохранить</button></div>`);
+ const input=$('#backingFile'),status=$('#backingStatus'),saveBtn=$('#saveBacking');
+ saveBtn.onclick=async()=>{
+  const file=input.files?.[0];if(!file){status.textContent='Сначала выбери аудиофайл.';return;}
+  if(file.size>40*1024*1024){status.textContent='Файл больше 40 МБ. Выбери файл меньшего размера.';return;}
+  saveBtn.disabled=true;status.textContent='Загружаю минусовку…';
+  try{
+   const audioUrl=await uploadBacking(file,song.id);
+   const token=await authToken();
+   let docName=song.docName;
+   if(docName){
+    const u=`https://firestore.googleapis.com/v1/${docName}?key=${FB.apiKey}&updateMask.fieldPaths=audioUrl`;
+    const r=await fetch(u,{method:'PATCH',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({fields:{audioUrl:{stringValue:audioUrl}}})});
+    if(!r.ok)throw new Error('Firebase не сохранил ссылку на минусовку. Проверь правила Firestore.');
+   }else{
+    const r=await fetch(FBU()+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({fields:{title:{stringValue:song.title},text:{stringValue:song.text||''},ch:{stringValue:song.ch||''},lang:{stringValue:song.lang||'ru'},n:{integerValue:String(song.n||0)},audioUrl:{stringValue:audioUrl}}})});
+    if(!r.ok)throw new Error('Не удалось создать общую запись песни в Firestore.');
+    const created=await r.json();docName=created.name;
+   }
+   const updated={...song,audioUrl,docName,id:docName?'c'+docName.split('/').pop():song.id};
+   cloud=cloud.filter(x=>x.id!==song.id&&x.id!==updated.id);cloud.push(updated);save('cloud',cloud);cur=updated;close();render();
+  }catch(e){status.textContent=e.message||'Ошибка загрузки. Проверь интернет и Firebase Storage.';saveBtn.disabled=false;}
+ };
+}
 function scroll(){
- if(scrolling){stopScroll();render();return}
- const top=window.scrollY;
- render();
- window.scrollTo({top,behavior:'auto'});
- let previousTime=0,position=top;
+ if(scrolling){stopScroll();const b=$('#tools button:nth-child(4)');if(b)b.textContent='Прокрутка';return;}
+ let previousTime=0,position=window.scrollY;
  const frame=t=>{
   if(!previousTime)previousTime=t;
-  const dt=Math.min(48,t-previousTime);
-  previousTime=t;
-  position=Math.min(document.documentElement.scrollHeight-window.innerHeight,position+speed*dt/1000);
-  window.scrollTo({top:position,behavior:'auto'});
-  if(position<document.documentElement.scrollHeight-window.innerHeight-1) scrolling=requestAnimationFrame(frame);
-  else scrolling=0;
+  const dt=Math.min(32,t-previousTime);previousTime=t;
+  const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  position=Math.min(max,position+speed*dt/1000);
+  window.scrollTo(0,position);
+  if(position<max-1)scrolling=requestAnimationFrame(frame);
+  else{scrolling=0;const b=$('#tools button:nth-child(4)');if(b)b.textContent='Прокрутка';}
  };
  scrolling=requestAnimationFrame(frame);
+ const b=$('#tools button:nth-child(4)');if(b)b.textContent='Стоп';
 }
 function stopScroll(){if(scrolling)cancelAnimationFrame(scrolling);scrolling=0;lastScrollY=window.scrollY}
 async function wake(){}
