@@ -163,11 +163,27 @@ header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-bac
 .home-main,.reader-main{max-height:460px!important;height:auto!important;overflow:hidden!important;opacity:1;transform:translate3d(0,0,0);transition:max-height 280ms var(--header-ease),opacity 190ms ease,transform 280ms var(--header-ease)!important;will-change:auto}
 header.compact .home-main,header.compact .reader-main{max-height:0!important;opacity:0;transform:translate3d(0,-10px,0);margin:0!important;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.home-main,.reader-main{transition:none!important}}
+
+/* Final layout: reader controls replace search and remain visible while reading. */
+:root{--header-ease:cubic-bezier(.2,.72,.22,1)}
+.reader-header{gap:0;padding:calc(6px + env(safe-area-inset-top)) 12px 6px!important}
+.reader-title-region{overflow:hidden;max-height:150px;opacity:1;transform:translate3d(0,0,0);transition:max-height 360ms var(--header-ease),opacity 260ms ease,transform 360ms var(--header-ease)}
+.reader-header.reader-scrolled .reader-title-region{max-height:0;opacity:0;transform:translate3d(0,-8px,0);pointer-events:none}
+.reader-header .tools{position:relative;margin:0;padding:4px 0 5px;min-height:48px;display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.reader-header .tools button{flex:0 0 auto;min-height:42px;padding:9px 12px}
+.reader-header .tools::-webkit-scrollbar{display:none}
+:root{--bg:#25282c;--card:#33373c;--tx:#f1f3f4;--mut:#b8c0c7;--ac:#8aa6b8}
+body[data-theme="Светлая"]{--bg:#f5f6f7;--card:#e9edf0;--tx:#202428;--mut:#626d75;--ac:#52758b}
+.on{background:color-mix(in srgb,var(--ac) 22%,var(--card))!important;color:var(--tx)!important;box-shadow:inset 0 0 0 1px var(--ac)}
+.song b,#text .chord-label,#text .chord-only,.big{color:var(--ac)}
+button{box-shadow:none!important;border:1px solid color-mix(in srgb,var(--tx) 9%,transparent)}
+.theme-toggle{background:var(--card)!important;color:var(--tx)!important}
+@media(prefers-reduced-motion:reduce){.reader-title-region{transition:none!important}}
 </style></head><body><main id="app"></main><nav id="nav"></nav><div id="sheet"></div>
 <script src="config.js"></script><script src="songs.js"></script><script>
 const $=s=>document.querySelector(s),app=$('#app'),sheet=$('#sheet');
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},save=(k,v)=>localStorage[k]=JSON.stringify(v);
-const TH={'Тёмная':['#292b2e','#f2f1ed','#d5b879'],'Светлая':['#f4f4f1','#202124','#80652d']};
+const TH={'Тёмная':['#25282c','#f1f3f4','#8aa6b8'],'Светлая':['#f5f6f7','#202428','#52758b']};
 const S=Object.assign({t:'Тёмная',fs:30,lh:1.42,ff:'Google Sans Flex, Google Sans, Arial, sans-serif',fw:400,ch:true,lang:'ru'},load('set',{}));
 S.ff='Google Sans Flex, Google Sans, Arial, sans-serif';
 let cloud=load('cloud',[]),upd=null,fav=load('fav',[]),own=load('own',[]),keys=load('keys',{}),orig=load('orig',{}),picked=load('picked',{}),cur=null,list=[],onlyFav=false,q='',speed=25,scrolling=0,ac,stream,timer;
@@ -187,7 +203,7 @@ const german=s=>chords(s).some(c=>c.includes('H'));
 function origin(s){const c=chords(s).pop()||'C',m=c.match(/^([A-H][#b]?)(m(?!aj))?/);return{i:orig[s.id]??idx(m[1],german(s)),minor:!!m[2]}}
 const curKey=()=>{const o=origin(cur),i=(o.i+(keys[cur.id]||0)+12)%12;return(picked[cur.id]&&idx(picked[cur.id])==i?picked[cur.id]:N[i])+(o.minor?'m':'')};
 const COL=['bg','tx','ac'];
-function css(){const d=document.documentElement,t=TH[S.t]||TH['Тёмная'],b=document.body.style;COL.forEach((k,i)=>d.style.setProperty('--'+k,S.c?.[k]||t[i]));
+function css(){const d=document.documentElement,t=TH[S.t]||TH['Тёмная'],b=document.body.style;document.body.dataset.theme=S.t;COL.forEach((k,i)=>d.style.setProperty('--'+k,S.c?.[k]||t[i]));
 d.style.setProperty('--ui','Google Sans Flex, Google Sans, Arial, sans-serif');d.style.setProperty('--r','18px');
 b.setProperty('--fs',S.fs+'px');b.setProperty('--lh',S.lh);b.setProperty('--ff','Google Sans Flex, Google Sans, Arial, sans-serif');b.setProperty('--fw',S.fw);save('set',S)}
 let fq;const fitSoon=()=>{cancelAnimationFrame(fq);fq=requestAnimationFrame(fit)};
@@ -245,7 +261,7 @@ function render(){
    else if(HEAD.test(line)) h+=`<div class="section-heading">${esc(line.trim())}</div>`;
    else h+=`<div class="lyric-line">${words(line,show)}</div>`;
  }
- app.innerHTML=`<header class="reader-header" id="readerHeader"><div class="reader-main"><div class="row reader-top"><button id="b">Назад</button><span class="reader-spacer"></span><button class="icon theme-toggle" id="theme" aria-label="Переключить тему">${S.t==='Тёмная'?'☀':'☾'}</button></div><h1>${s.n}. ${esc(s.title)}</h1><div class="row tools" id="tools"></div></div></header>${s.audioUrl?`<div class="audio-panel" id="backingPlayer"><div class="audio-title"><b>Минусовка</b><button id="changeBacking" class="small-action">Заменить</button></div><audio controls preload="none" src="${esc(s.audioUrl)}"></audio></div>`:''}<main id="text">${h}</main>`;
+ app.innerHTML=`<header class="reader-header" id="readerHeader"><div class="reader-title-region"><div class="row reader-top"><button id="b">Назад</button><span class="reader-spacer"></span><button class="icon theme-toggle" id="theme" aria-label="Переключить тему">${S.t==='Тёмная'?'☀':'☾'}</button></div><h1>${s.n}. ${esc(s.title)}</h1></div><div class="row tools" id="tools"></div></header>${s.audioUrl?`<div class="audio-panel" id="backingPlayer"><div class="audio-title"><b>Минусовка</b><button id="changeBacking" class="small-action">Заменить</button></div><audio controls preload="none" src="${esc(s.audioUrl)}"></audio></div>`:''}<main id="text">${h}</main>`;
  $('#tools').append(btn('‹',()=>step(-1)),btn('Размер',look),...(ch?[btn(S.ch?'Аккорды ✓':'Аккорды',()=>{S.ch=!S.ch;render()},S.ch)]:[]),...(show?[btn('Тон: '+curKey(),key)]:[]),btn(scrolling?'Стоп':'Прокрутка',scroll,!!scrolling),btn(s.audioUrl?'Минусовка ✓':'＋ Минусовка',backing),btn('›',()=>step(1)));
  $('#b').onclick=()=>history.back();$('#theme').onclick=toggleTheme;
  $('#changeBacking')?.addEventListener('click',backing);
@@ -334,14 +350,21 @@ let lastScrollY=window.scrollY,scrollFrame=0,pendingScrollY=lastScrollY;
 function syncHeaderOnScroll(){
  scrollFrame=0;
  const y=pendingScrollY;
- const header=document.querySelector('#readerHeader, #homeHeader');
- if(!header){lastScrollY=y;return}
- // Programmatic auto-scroll must not toggle the user interface.
+ const reader=document.querySelector('#readerHeader');
+ const homeHeader=document.querySelector('#homeHeader');
  if(scrolling){lastScrollY=y;return}
- if(y<=0){header.classList.remove('compact');lastScrollY=y;return}
- const delta=y-lastScrollY;
- if(delta>0.25) header.classList.add('compact');
- else if(delta< -0.25) header.classList.remove('compact');
+ if(reader){
+   // В режиме песни панель инструментов остаётся закреплённой.
+   // Заголовок возвращается только при достижении самого верха.
+   reader.classList.toggle('reader-scrolled', y > 1);
+   lastScrollY=y;
+   return;
+ }
+ if(homeHeader){
+   const delta=y-lastScrollY;
+   if(y<=1 || delta< -0.5) homeHeader.classList.remove('compact');
+   else if(delta>0.5) homeHeader.classList.add('compact');
+ }
  lastScrollY=y;
 }
 addEventListener('scroll',()=>{
