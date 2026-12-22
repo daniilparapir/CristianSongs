@@ -2,5 +2,5 @@
 const FB={
   projectId:'myapp-9f8cd',
   apiKey:'AIzaSyACl9a_N1F3_b3lQwi63ewgjPr8OfRMyeQ',
-  storageBucket:'myapp-9f8cd.firebasestorage.app'
+  storageBucket:'' // Example: my-project.firebasestorage.app
 };
